@@ -1,0 +1,93 @@
+<!-- Compact Horizontal Summary -->
+<div *ngIf="data.length > 0 && !loading"
+  class="summary-bar mb-3 p-2 bg-light border rounded d-flex flex-wrap align-items-center animate__animated animate__fadeIn"
+  style="gap: 1.5rem; font-size: 0.85rem;">
+  <div class="summary-item">
+    <span class="text-uppercase font-weight-bold text-muted mr-1" style="font-size: 0.7rem;">{{ 'TOTAL_PRINCIPAL' |
+      transloco }}:</span>
+    <span class="font-weight-bold text-primary">{{ totalPrincipal | currency:'INR':'symbol':'1.0-0' }}</span>
+  </div>
+  <div class="summary-item pl-3 border-left">
+    <span class="text-uppercase font-weight-bold text-muted mr-1" style="font-size: 0.7rem;">{{ 'TOTAL_INTEREST' |
+      transloco }}:</span>
+    <span class="font-weight-bold text-info">{{ totalInterest | currency:'INR':'symbol':'1.0-0' }}</span>
+  </div>
+  <div class="summary-item pl-3 border-left">
+    <span class="text-uppercase font-weight-bold text-muted mr-1" style="font-size: 0.7rem;">{{ 'TOTAL_COLLECTION' |
+      transloco }}:</span>
+    <span class="font-weight-bold text-success">{{ totalCollection | currency:'INR':'symbol':'1.0-0' }}</span>
+  </div>
+</div>
+
+<div class="table-responsive" [class.loading]="loading">
+  <table class="table table-hover table-sm mb-0">
+    <thead class="bg-light">
+      <tr>
+        <th *ngIf="isColumnVisible('paymentDate')">{{ 'DATE' | transloco }}</th>
+        <th *ngIf="isColumnVisible('customerName')">{{ 'CUSTOMER' | transloco }}</th>
+        <th *ngIf="isColumnVisible('mobile')">{{ 'MOBILE' | transloco }}</th>
+        <th *ngIf="isColumnVisible('accountNumber')">{{ 'AC_NUMBER' | transloco }}</th>
+        <th *ngIf="isColumnVisible('paymentMode')">{{ 'MODE' | transloco }}</th>
+        <th *ngIf="isColumnVisible('principalPaid')" class="text-right">{{ 'PRINCIPAL' | transloco }}</th>
+        <th *ngIf="isColumnVisible('interestPaid')" class="text-right">{{ 'INTEREST' | transloco }}</th>
+        <th *ngIf="isColumnVisible('paymentAmount')" class="text-right">{{ 'TOTAL' | transloco }}</th>
+        <th *ngIf="isColumnVisible('collectedBy')">{{ 'COLLECTED_BY' | transloco }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of data">
+        <td *ngIf="isColumnVisible('paymentDate')">
+          <span class="font-weight-bold">{{ item.paymentDate | date:'dd-MMM-yyyy' }}</span>
+        </td>
+        <td *ngIf="isColumnVisible('customerName')">{{ item.customerName }}</td>
+        <td *ngIf="isColumnVisible('mobile')">{{ item.mobile }}</td>
+        <td *ngIf="isColumnVisible('accountNumber')">
+          <code class="text-dark">{{ item.accountNumber }}</code>
+        </td>
+        <td *ngIf="isColumnVisible('paymentMode')">
+          <span class="badge badge-light border">{{ item.paymentMode }}</span>
+        </td>
+        <td *ngIf="isColumnVisible('principalPaid')" class="text-right">
+          {{ item.principalPaid | currency:'INR':'symbol':'1.2-2' }}
+        </td>
+        <td *ngIf="isColumnVisible('interestPaid')" class="text-right">
+          {{ item.interestPaid | currency:'INR':'symbol':'1.2-2' }}
+        </td>
+        <td *ngIf="isColumnVisible('paymentAmount')" class="text-right">
+          <span class="font-weight-bold">{{ item.paymentAmount | currency:'INR':'symbol':'1.2-2' }}</span>
+        </td>
+        <td *ngIf="isColumnVisible('collectedBy')">
+          <span class="text-muted"><i class="fas fa-user-circle mr-1"></i>{{ item.collectedBy }}</span>
+        </td>
+      </tr>
+
+      <tr *ngIf="data.length === 0 && !loading">
+        <td colspan="9" class="text-center py-5">
+          <div class="empty-state">
+            <i class="fas fa-folder-open fa-3x text-muted mb-3"></i>
+            <p class="text-muted">{{ 'NO_DATA' | transloco }}</p>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot *ngIf="data.length > 0 && !loading" class="bg-light font-weight-bold border-top">
+      <tr>
+        <td *ngIf="isColumnVisible('paymentDate')">{{ 'TOTAL' | transloco }}:</td>
+        <td *ngIf="isColumnVisible('customerName')"></td>
+        <td *ngIf="isColumnVisible('mobile')"></td>
+        <td *ngIf="isColumnVisible('accountNumber')"></td>
+        <td *ngIf="isColumnVisible('paymentMode')"></td>
+        <td *ngIf="isColumnVisible('principalPaid')" class="text-right">
+          {{ totalPrincipal | currency:'INR':'symbol':'1.2-2' }}
+        </td>
+        <td *ngIf="isColumnVisible('interestPaid')" class="text-right">
+          {{ totalInterest | currency:'INR':'symbol':'1.2-2' }}
+        </td>
+        <td *ngIf="isColumnVisible('paymentAmount')" class="text-right">
+          {{ totalCollection | currency:'INR':'symbol':'1.2-2' }}
+        </td>
+        <td *ngIf="isColumnVisible('collectedBy')"></td>
+      </tr>
+    </tfoot>
+  </table>
+</div>

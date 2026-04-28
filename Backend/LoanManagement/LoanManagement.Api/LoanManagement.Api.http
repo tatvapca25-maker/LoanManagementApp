@@ -1,0 +1,6 @@
+@LoanManagement.Api_HostAddress = http://localhost:5023
+
+GET {{LoanManagement.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,270 @@
+<div class="modal" [class.show]="showModal" tabindex="-1" role="dialog" aria-hidden="true"
+  [style.display]="showModal ? 'block' : 'none'"
+  [style.background-color]="showModal ? 'rgba(0,0,0,0.5)' : 'transparent'">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="fas fa-user-circle mr-3"></i>
+          {{ loan?.customerName }}
+          <span class="badge badge-light ml-3 text-xs" style="opacity: 0.9; font-weight: 600;">
+            {{ 'LOAN.PAYMENT.TITLE' | transloco }}
+          </span>
+        </h5>
+        <button type="button" class="close" (click)="close()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 mb-3 small shadow-sm">
+          {{ errorMessage }}
+        </div>
+
+        <!-- Info Alerts -->
+        <div class="row" *ngIf="loan && interestAmount === 0">
+          <div class="col-12 mb-3">
+            <div class="alert alert-warning py-2 mb-0 small shadow-xs">
+              <i class="fas fa-info-circle mr-2"></i>
+              {{ 'LOAN.PAYMENT.NO_INTEREST' | transloco }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium Summary Card -->
+        <div class="summary-card" *ngIf="loan">
+          <!-- Top Row: Details & Principal -->
+          <div class="summary-section border-bottom">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-info">
+                    <i class="fas fa-file-invoice text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'ACCOUNT_NO' | transloco }}</span>
+                    <p class="summary-value highlight">{{ loan.accountNumber }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-primary">
+                    <i class="fas fa-money-bill-wave text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'PRINCIPAL' | transloco }}</span>
+                    <p class="summary-value">₹{{ loan.principalAmount | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-secondary">
+                    <i class="fas fa-calendar-check text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'LOAN.START_DATE' | transloco }}</span>
+                    <p class="summary-value">{{ loan.startDate | date:'mediumDate' }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-warning">
+                    <i class="fas fa-percentage text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'LOAN.ROI' | transloco }}</span>
+                    <p class="summary-value">{{ loan.interestRate }}%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Dynamic Financial Metrics -->
+          <div class="summary-section bg-light">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-success">
+                    <i class="fas fa-chart-line text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'OUTSTANDING' | transloco }}</span>
+                    <p class="summary-value text-success">₹{{ loan.outstandingPrincipal | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-info">
+                    <i class="fas fa-clock text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'INTEREST' | transloco }} <small class="font-weight-normal text-muted"
+                        *ngIf="daysDifference > 0">({{daysDifference}}{{ 'LOAN.DAYS_SUFFIX' | transloco }})</small></span>
+                    <p class="summary-value text-info">₹{{ interestAmount | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-primary">
+                    <i class="fas fa-hand-holding-usd text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'PAID_PRINCIPAL' | transloco }}</span>
+                    <p class="summary-value text-primary">₹{{ principalPaid | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="summary-item">
+                  <div class="icon-box bg-soft-danger">
+                    <i class="fas fa-file-invoice-dollar text-xs"></i>
+                  </div>
+                  <div>
+                    <span class="summary-label">{{ 'LOAN.PAYMENT.TOTAL_DUE' | transloco }}</span>
+                    <p class="summary-value text-danger">₹{{ remainingBalance | number:'1.2-2' }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Form -->
+        <form [formGroup]="paymentForm" *ngIf="loan">
+          <div class="row">
+            <!-- Row 1 -->
+            <div class="col-md-6 mb-2">
+              <label class="form-label">{{ 'LOAN.PAYMENT.PAYMENT_DATE' | transloco }} <span class="text-danger">*</span></label>
+              <input type="date" #paymentDateInput formControlName="paymentDate" class="form-control" [min]="minDate" [max]="maxDate"
+                [class.is-invalid]="(paymentForm.get('paymentDate')?.touched || paymentForm.get('paymentDate')?.dirty) && paymentForm.get('paymentDate')?.invalid">
+              <div class="text-danger text-xxs font-weight-bold mt-1"
+                *ngIf="(paymentForm.get('paymentDate')?.touched || paymentForm.get('paymentDate')?.dirty) && paymentForm.get('paymentDate')?.invalid">
+                <span *ngIf="paymentForm.get('paymentDate')?.errors?.['required']">{{ 'LOAN.PAYMENT.DATE_REQUIRED' | transloco }}</span>
+                <span *ngIf="paymentForm.get('paymentDate')?.errors?.['dateBeforeStart']">{{ 'LOAN.PAYMENT.BEFORE_START' | transloco }}</span>
+                <span *ngIf="paymentForm.get('paymentDate')?.errors?.['tooFarInFuture']">{{ 'LOAN.PAYMENT.INVALID_DATE' | transloco }}</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <label class="form-label">{{ 'LOAN.PAYMENT.PAYMENT_MODE' | transloco }} <span class="text-danger">*</span></label>
+              <select formControlName="paymentMode" class="form-control"
+                [class.is-invalid]="paymentForm.get('paymentMode')?.touched && paymentForm.get('paymentMode')?.invalid">
+                <option *ngFor="let mode of paymentModes" [value]="mode">{{ mode === 'Bank Transfer' ? ('BANK_TRANSFER' | transloco) : (mode.toUpperCase() | transloco) }}</option>
+              </select>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="col-md-6 mb-2">
+              <label class="form-label">{{ 'LOAN.PAYMENT.PAID_AMOUNT' | transloco }} <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">₹</span>
+                </div>
+                <input type="number" formControlName="paymentAmount" class="form-control font-weight-bold text-success"
+                  placeholder="0.00" step="0.01" min="0" (focus)="$any($event.target).select()"
+                  [class.is-invalid]="(paymentForm.get('paymentAmount')?.touched || paymentForm.get('paymentAmount')?.dirty) && paymentForm.get('paymentAmount')?.invalid">
+              </div>
+              <div class="text-danger text-xxs font-weight-bold mt-1"
+                *ngIf="(paymentForm.get('paymentAmount')?.touched || paymentForm.get('paymentAmount')?.dirty) && paymentForm.get('paymentAmount')?.invalid">
+                <span *ngIf="paymentForm.get('paymentAmount')?.errors?.['minInterest']">{{ 'LOAN.PAYMENT.MIN_REQUIRED' | transloco : { amount: (interestAmount | number:'1.2-2') } }}</span>
+                <span *ngIf="paymentForm.get('paymentAmount')?.errors?.['maxAmount']">{{ 'LOAN.PAYMENT.MAX_ALLOWED' | transloco : { amount: (totalDue | number:'1.2-2') } }}</span>
+                <span *ngIf="paymentForm.get('paymentAmount')?.errors?.['required']">{{ 'LOAN.PAYMENT.AMOUNT_REQUIRED' | transloco }}</span>
+              </div>
+            </div>
+            <div class="col-md-6 mb-2">
+              <label class="form-label">{{ 'LOAN.PAYMENT.REF_RECEIPT' | transloco }}</label>
+              <input type="text" formControlName="referenceNo" class="form-control"
+                [placeholder]="'LOAN.PAYMENT.REF_PLACEHOLDER' | transloco"
+                [class.is-invalid]="(paymentForm.get('referenceNo')?.touched || paymentForm.get('referenceNo')?.dirty) && paymentForm.get('referenceNo')?.invalid">
+              <div class="text-danger text-xxs font-weight-bold mt-1"
+                *ngIf="(paymentForm.get('referenceNo')?.touched || paymentForm.get('referenceNo')?.dirty) && paymentForm.get('referenceNo')?.invalid">
+                <span *ngIf="paymentForm.get('referenceNo')?.errors?.['maxlength']">{{ 'VALIDATION.REF_MAX_LENGTH' | transloco }}</span>
+              </div>
+            </div>
+          </div>
+        </form>
+
+
+        <!-- Transaction Ledger (Payment History Grid) -->
+        <div class="ledger-container shadow-sm border rounded-lg overflow-hidden mt-2" *ngIf="transactions">
+          <div class="ledger-header bg-light py-3 px-3 d-flex align-items-center justify-content-between border-bottom">
+            <h6 class="ledger-title m-0 font-weight-bold text-primary d-flex align-items-center">
+              <i class="fas fa-list-ul mr-2"></i>
+              {{ 'LOAN.PAYMENT.HISTORY' | transloco }}
+            </h6>
+            <span class="badge badge-primary badge-pill px-3">{{ 'LOAN.RECORDS_COUNT' | transloco : { count: (transactions.length || 0) } }}</span>
+          </div>
+          <div class="ledger-table-wrapper" style="max-height: 220px; overflow-y: auto;">
+            <table class="table table-hover table-sm mb-0">
+              <thead class="bg-white sticky-top shadow-sm">
+                <tr>
+                  <th class="py-2 pl-3 text-secondary text-uppercase font-weight-bold"
+                    style="font-size: 0.65rem; width: 50px;">#</th>
+                  <th class="py-2 text-secondary text-uppercase font-weight-bold" style="font-size: 0.65rem;">{{ 'DATE' | transloco }}</th>
+                  <th class="py-2 text-secondary text-uppercase font-weight-bold text-right"
+                    style="font-size: 0.65rem;">{{ 'INTEREST' | transloco }}</th>
+                  <th class="py-2 text-secondary text-uppercase font-weight-bold text-right"
+                    style="font-size: 0.65rem;">{{ 'PRINCIPAL' | transloco }}</th>
+                  <th class="py-2 text-secondary text-uppercase font-weight-bold text-right"
+                    style="font-size: 0.65rem;">{{ 'TOTAL' | transloco }}</th>
+                  <th class="py-2 pr-3 text-secondary text-uppercase font-weight-bold text-center"
+                    style="font-size: 0.65rem;">{{ 'MODE' | transloco }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let tx of transactions; let i = index" class="border-bottom">
+                  <td class="py-2 pl-3 font-weight-bold text-muted">{{ i + 1 }}</td>
+                  <td class="py-2 font-weight-bold text-dark">{{ tx.paymentDate | date:'dd-MMM-yyyy' }}</td>
+                  <td class="py-2 text-right text-info font-weight-bold">₹{{ tx.interestPaid | number:'1.2-2' }}</td>
+                  <td class="py-2 text-right text-primary font-weight-bold">₹{{ tx.principalPaid | number:'1.2-2' }}
+                  </td>
+                  <td class="py-2 text-right text-success font-weight-bold">₹{{ tx.paymentAmount | number:'1.2-2' }}
+                  </td>
+                  <td class="py-2 pr-3 text-center">
+                    <span class="badge badge-light border text-uppercase font-weight-bold"
+                      style="font-size: 0.55rem; color: #6e707e;">{{ tx.paymentMode === 'Bank Transfer' ? ('BANK_TRANSFER' | transloco) : (tx.paymentMode.toUpperCase() | transloco) }}</span>
+
+                  </td>
+                </tr>
+                <tr *ngIf="transactions.length === 0 && !loadingTransactions">
+                  <td colspan="6" class="py-4 text-center text-muted italic" style="font-size: 0.8rem;">
+                    <i class="fas fa-info-circle mr-2 opacity-50"></i> {{ 'LOAN.PAYMENT.NO_HISTORY' | transloco }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="py-3 text-center bg-white border-top" *ngIf="loadingTransactions">
+            <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            <span class="ml-2 text-xs text-muted">{{ 'LOAN.PAYMENT.LOADING_HISTORY' | transloco }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light px-4 mr-2" (click)="close()" [disabled]="submitting">
+          {{ 'COMMON.CANCEL' | transloco }}
+        </button>
+        <button type="button" class="btn btn-primary px-5" (click)="save()"
+          [disabled]="submitting || !loan || paymentForm.invalid">
+          <span *ngIf="!submitting">
+            <i class="fas fa-save mr-2 text-white"></i>
+            {{ 'LOAN.PAYMENT.SAVE_PAYMENT' | transloco }}
+          </span>
+          <span *ngIf="submitting">
+            <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+            {{ 'COMMON.PROCESSING' | transloco }}
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

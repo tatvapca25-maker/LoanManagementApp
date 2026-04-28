@@ -1,0 +1,59 @@
+<div class="bg-gradient-primary min-vh-100">
+  <div class="container pt-5">
+    <!-- Outer Row -->
+    <div class="row justify-content-center">
+      <div class="col-xl-10 col-lg-12 col-md-9">
+        <div class="card o-hidden border-0 shadow-lg mb-5">
+          <div class="card-body p-0">
+            <!-- Nested Row within Card Body -->
+            <div class="row">
+              <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
+              <div class="col-lg-6">
+                <div class="p-5">
+                  <div class="text-center">
+                    <h1 class="h4 text-gray-900 mb-4">{{ 'AUTH.WELCOME_BACK' | transloco }}</h1>
+                  </div>
+
+                  <form class="user" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                      <input type="email" class="form-control form-control-user" id="exampleInputEmail"
+                        aria-describedby="emailHelp" [placeholder]="'LOGIN.EMAIL_PLACEHOLDER' | transloco" formControlName="emailId">
+                      <div *ngIf="loginForm.get('emailId')?.touched && loginForm.get('emailId')?.invalid"
+                        class="text-danger small pl-3 mt-1">
+                        <span *ngIf="loginForm.get('emailId')?.errors?.['required']">{{ 'VALIDATION.EMAIL_REQUIRED' | transloco }}</span>
+                        <span *ngIf="loginForm.get('emailId')?.errors?.['email']">{{ 'VALIDATION.INVALID_EMAIL' | transloco }}</span>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <input type="password" class="form-control form-control-user" id="exampleInputPassword"
+                        [placeholder]="'LOGIN.PASSWORD_PLACEHOLDER' | transloco" formControlName="password">
+                      <div *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+                        class="text-danger small pl-3 mt-1">
+                        <span *ngIf="loginForm.get('password')?.errors?.['required']">{{ 'VALIDATION.PASSWORD_REQUIRED' | transloco }}</span>
+                      </div>
+                    </div>
+                    <div *ngIf="errorMessage" class="alert alert-danger mb-3 p-2 small text-center" role="alert">
+                      {{ errorMessage }}
+                    </div>
+                    <button type="submit" [disabled]="isLoading" class="btn btn-primary btn-user btn-block">
+                      <span *ngIf="!isLoading">{{ 'AUTH.LOGIN' | transloco }}</span>
+                      <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+                    </button>
+                  </form>
+                  <hr>
+                  <div class="text-center">
+                    <a class="small text-primary" routerLink="/customer/login">
+                      <i class="fas fa-user fa-sm mr-1"></i> {{ 'AUTH.LOGIN_AS_CUSTOMER' | transloco }}
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

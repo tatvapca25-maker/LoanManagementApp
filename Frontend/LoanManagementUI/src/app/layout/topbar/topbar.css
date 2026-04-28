@@ -1,0 +1,19 @@
+/* Topbar component-specific overrides */
+@media (max-width: 480px) {
+    .topbar {
+        padding: 0 0.5rem;
+    }
+    
+    .topbar .dropdown-list {
+        width: calc(100vw - 2rem) !important;
+        left: 1rem !important;
+        right: 1rem !important;
+    }
+}
+
+.topbar .nav-item .nav-link {
+    height: 4.375rem;
+    display: flex;
+    align-items: center;
+    padding: 0 0.75rem;
+}

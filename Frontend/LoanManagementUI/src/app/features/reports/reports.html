@@ -1,0 +1,154 @@
+<div class="reports-container p-3">
+    <!-- Main Content -->
+    <main class="reports-main w-100">
+      <div class="main-header d-flex justify-content-between align-items-center mb-4">
+        <div class="header-title">
+          <h1 class="h3 mb-0 text-gray-800">
+            {{ (currentReportType === ReportType.LoanStatus ? 'LOAN_STATUS_TITLE' : 
+                (currentReportType === ReportType.CustomerList ? 'CUSTOMER_LIST_TITLE' : 
+                (currentReportType === ReportType.DailyCollection ? 'DAILY_COLLECTION_TITLE' : 'OUTSTANDING_LOANS_TITLE'))) | transloco }}
+          </h1>
+          <p class="subtitle small text-muted mb-0">{{ 'SYSTEM_GENERATED_REPORTS' | transloco }}</p>
+        </div>
+        
+        <div class="header-actions d-flex gap-2">
+          <!-- Export Dropdown -->
+          <div class="btn-group" [class.show]="showExportMenu">
+            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" (click)="toggleExportMenu($event)" aria-haspopup="true" [attr.aria-expanded]="showExportMenu" [disabled]="loading || (loanStatusData.length === 0 && customerListData.length === 0 && dailyCollectionData.length === 0 && outstandingData.length === 0)">
+              <i class="fas fa-download mr-1"></i> {{ 'EXPORT' | transloco }}
+            </button>
+            <div class="dropdown-menu dropdown-menu-right shadow-sm" [class.show]="showExportMenu">
+              <a class="dropdown-item small cursor-pointer" (click)="onExportCsv()"><i class="fas fa-file-csv mr-2 text-success"></i> {{ 'SAVE_AS_CSV' | transloco }}</a>
+              <a class="dropdown-item small cursor-pointer" (click)="onExportPdf()"><i class="fas fa-file-pdf mr-2 text-danger"></i> {{ 'SAVE_AS_PDF' | transloco }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Filter Section -->
+      <section class="filter-section card shadow-sm mb-4 border-left-primary">
+        <div class="card-body py-2 d-flex align-items-end gap-3 flex-wrap">
+          <div class="flex-grow-1">
+            <app-report-filters 
+              [reportType]="currentReportType"
+              [parentForm]="reportForm"
+              [loading]="loading"
+              [users]="users"
+              [customers]="customers"
+              (generate)="generateReport()"
+              (reset)="resetFilters()">
+            </app-report-filters>
+          </div>
+          
+          <!-- Column Selection integrated in filter area -->
+          <div class="dropdown mb-1" [class.show]="showColumnSelector">
+            <button class="btn btn-primary btn-sm dropdown-toggle shadow-sm" type="button" (click)="toggleColumnSelector($event)" [disabled]="loading">
+              <i class="fas fa-columns mr-1"></i> {{ 'COLUMNS' | transloco }}
+            </button>
+            <div class="dropdown-menu dropdown-menu-right p-3 shadow-lg border-primary" [class.show]="showColumnSelector" style="min-width: 220px; right: 0; top: 100%;">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="dropdown-header px-0 m-0">{{ 'REPORT_COLUMNS' | transloco }}</h6>
+                <button type="button" class="close" (click)="showColumnSelector = false" style="font-size: 1rem;"><span>&times;</span></button>
+              </div>
+              <hr class="my-2">
+              <div class="column-options" style="max-height: 250px; overflow-y: auto;">
+                <div class="custom-control custom-checkbox py-1" *ngFor="let col of currentColumns">
+                  <input type="checkbox" class="custom-control-input" [id]="'col-' + col.id" [checked]="col.visible" (change)="toggleColumn(col)">
+                  <label class="custom-control-label small cursor-pointer w-100" [for]="'col-' + col.id">{{ col.label | transloco }}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- Table Section -->
+      <section class="table-section card shadow-sm border-0">
+        <div class="card-body p-0">
+          <div class="loading-overlay" *ngIf="loading">
+            <p class="text-primary font-weight-bold small">{{ 'FETCHING_DATA' | transloco }}</p>
+          </div>
+    
+          <!-- Report Components -->
+          <div [class.opacity-25]="loading" class="report-content">
+            <app-loan-status-report 
+              *ngIf="currentReportType === ReportType.LoanStatus"
+              [data]="loanStatusData"
+              [loading]="loading"
+              [columns]="loanColumns">
+            </app-loan-status-report>
+      
+            <app-customer-list-report 
+              *ngIf="currentReportType === ReportType.CustomerList"
+              [data]="customerListData"
+              [loading]="loading"
+              [columns]="customerColumns">
+            </app-customer-list-report>
+
+            <app-daily-collection-report
+              *ngIf="currentReportType === ReportType.DailyCollection"
+              [data]="dailyCollectionData"
+              [loading]="loading"
+              [columns]="dailyColumns"
+              [totalCollection]="dailyTotalCollection"
+              [totalPrincipal]="dailyTotalPrincipal"
+              [totalInterest]="dailyTotalInterest">
+            </app-daily-collection-report>
+
+            <app-outstanding-loans-report
+              *ngIf="currentReportType === ReportType.OutstandingLoans"
+              [data]="outstandingData"
+              [loading]="loading"
+              [columns]="outstandingColumns"
+              [totalOutstanding]="outstandingSummary?.totalOutstanding || 0"
+              [totalPrincipalPaid]="outstandingSummary?.totalPrincipalPaid || 0"
+              [totalInterestPaid]="outstandingSummary?.totalInterestPaid || 0"
+              [totalLoans]="outstandingSummary?.totalLoans || 0">
+            </app-outstanding-loans-report>
+
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="card-footer bg-white border-0 py-3" *ngIf="totalCount > 0">
+          <div class="d-flex justify-content-between align-items-center px-1">
+            <div class="d-flex align-items-center small text-muted font-weight-bold">
+                <span class="mr-2">{{ 'RECORDS_PER_PAGE' | transloco }}</span>
+                <select class="custom-select custom-select-sm shadow-none mr-3" [ngModel]="pageSize" (ngModelChange)="onPageSizeChange($event)" style="width: 70px; height: 30px;">
+                    <option *ngFor="let size of pageSizes" [ngValue]="size">{{ size }}</option>
+                </select>
+                <span class="text-xs font-weight-normal">{{ 'SHOWING_RECORDS' | transloco:{ range: getVisibleRange(), total: totalCount } }}</span>
+            </div>
+            
+            <ul class="pagination pagination-sm m-0" [class.opacity-50]="loading" [style.pointer-events]="loading ? 'none' : 'auto'">
+                <li class="page-item" [class.disabled]="pageNumber === 1 || loading">
+                    <a class="page-link shadow-none" (click)="onPageChange(pageNumber - 1)" style="cursor: pointer;">
+                        {{ 'PREVIOUS' | transloco }}
+                    </a>
+                </li>
+  
+                <ng-container *ngIf="getPageNumbers().length > 0 && getPageNumbers()[0] > 1">
+                    <li class="page-item" [class.disabled]="loading"><a class="page-link shadow-none" (click)="onPageChange(1)" style="cursor: pointer;">1</a></li>
+                    <li class="page-item disabled" *ngIf="getPageNumbers()[0] > 2"><a class="page-link border-0">…</a></li>
+                </ng-container>
+  
+                <li class="page-item" *ngFor="let page of getPageNumbers()" [class.active]="page === pageNumber" [class.disabled]="loading">
+                    <a class="page-link shadow-none" (click)="onPageChange(page)" style="cursor: pointer;">{{ page }}</a>
+                </li>
+  
+                <ng-container *ngIf="getPageNumbers().length > 0 && getPageNumbers()[getPageNumbers().length - 1] < totalPages">
+                    <li class="page-item disabled" *ngIf="getPageNumbers()[getPageNumbers().length - 1] < totalPages - 1"><a class="page-link border-0">…</a></li>
+                    <li class="page-item" [class.disabled]="loading"><a class="page-link shadow-none" (click)="onPageChange(totalPages)" style="cursor: pointer;">{{ totalPages }}</a></li>
+                </ng-container>
+  
+                <li class="page-item" [class.disabled]="pageNumber >= totalPages || loading">
+                    <a class="page-link shadow-none" (click)="onPageChange(pageNumber + 1)" style="cursor: pointer;">
+                        {{ 'NEXT' | transloco }}
+                    </a>
+                </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+</div>

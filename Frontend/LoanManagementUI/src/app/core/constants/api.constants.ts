@@ -1,0 +1,16 @@
+export const API_CONSTANTS = {
+    LOGIN: 'Auth/login',
+    SEND_OTP: 'Auth/send-otp',
+    VERIFY_OTP: 'Auth/verify-otp',
+    USER: 'user',
+    CUSTOMER: 'customer',
+    CHANGE_PASSWORD: 'Auth/changepassword',
+    LOAN_TYPE: 'loantype',
+    LOAN: 'loan',
+    LOAN_UPLOAD: 'loan/upload',
+    LOAN_INTEREST_SUMMARY: 'interestsummary',
+    PAYMENT: 'payment',
+    REPORT: 'report',
+    LOAN_STATUS: 'loanstatus',
+    CUSTOMER_LIST: 'customerlist',
+}

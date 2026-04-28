@@ -1,0 +1,153 @@
+<!-- Loader -->
+<div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">{{ 'PLEASE_WAIT' | transloco }}</span>
+    </div>
+</div>
+
+<div class="card shadow mb-4 user-form-container" *ngIf="!loading">
+
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-white">
+        <h6 class="m-0 font-weight-bold text-primary">
+            {{ isEdit ? ('USER_FORM.EDIT_TITLE' | transloco) : ('USER_FORM.ADD_TITLE' | transloco) }}
+        </h6>
+        <button type="button" routerLink="/users" class="btn btn-sm btn-secondary shadow-sm font-weight-bold">
+            <i class="fas fa-arrow-left fa-sm text-white-50 mr-1"></i> {{ 'USER_FORM.BACK_TO_LIST' | transloco }}
+        </button>
+    </div>
+
+    <div class="card-body p-3">
+        <!-- Error Message -->
+        <div *ngIf="errorMessage"
+            class="alert alert-danger alert-dismissible fade show mb-4 p-3 small d-flex align-items-center shadow-sm"
+            role="alert">
+            <i class="fas fa-exclamation-circle mr-2 fa-lg"></i>
+            <div>{{ errorMessage }}</div>
+            <button type="button" class="close" (click)="errorMessage = ''" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+                <!-- Email -->
+                <div class="form-group col-md-6">
+                    <label for="emailId">{{ 'USER_FORM.EMAIL_ADDRESS' | transloco }} <span class="text-danger">*</span></label>
+                    <input type="email" id="emailId" formControlName="emailId" class="form-control"
+                        [class.is-invalid]="userForm.get('emailId')?.touched && userForm.get('emailId')?.invalid"
+                        [placeholder]="'USER_FORM.EMAIL_PLACEHOLDER' | transloco">
+                    <div class="invalid-feedback">
+                        <span *ngIf="userForm.get('emailId')?.errors?.['required']">{{ 'VALIDATION.EMAIL_REQUIRED' | transloco }}</span>
+                        <span *ngIf="userForm.get('emailId')?.errors?.['email']">{{ 'VALIDATION.INVALID_EMAIL' | transloco }}</span>
+                        <span *ngIf="userForm.get('emailId')?.errors?.['maxlength']">{{ 'VALIDATION.EMAIL_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Role -->
+                <div class="form-group col-md-6">
+                    <label for="role">{{ 'USER_FORM.USER_ROLE' | transloco }} <span class="text-danger">*</span></label>
+                    <select id="role" formControlName="role" class="form-control"
+                        [class.is-invalid]="userForm.get('role')?.touched && userForm.get('role')?.invalid">
+                        <option *ngFor="let role of userRoles" [ngValue]="role.value">{{ role.label | transloco }}</option>
+                    </select>
+                </div>
+
+                <!-- First Name -->
+                <div class="form-group col-md-6">
+                    <label for="firstName">{{ 'USER_FORM.FIRST_NAME' | transloco }} <span class="text-danger">*</span></label>
+                    <input type="text" id="firstName" formControlName="firstName" class="form-control"
+                        [placeholder]="'USER_FORM.FIRST_NAME_PLACEHOLDER' | transloco"
+                        [class.is-invalid]="userForm.get('firstName')?.touched && userForm.get('firstName')?.invalid">
+                    <div class="invalid-feedback">
+                        <span *ngIf="userForm.get('firstName')?.errors?.['required']">{{ 'VALIDATION.FIRST_NAME_REQUIRED' | transloco }}</span>
+                        <span *ngIf="userForm.get('firstName')?.errors?.['minlength']">{{ 'VALIDATION.FIRST_NAME_MIN_LENGTH' | transloco }}</span>
+                        <span *ngIf="userForm.get('firstName')?.errors?.['maxlength']">{{ 'VALIDATION.FIRST_NAME_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group col-md-6">
+                    <label for="lastName">{{ 'USER_FORM.LAST_NAME' | transloco }}</label>
+                    <input type="text" id="lastName" formControlName="lastName" class="form-control"
+                        [placeholder]="'USER_FORM.LAST_NAME_PLACEHOLDER' | transloco"
+                        [class.is-invalid]="userForm.get('lastName')?.touched && userForm.get('lastName')?.invalid">
+                    <div class="invalid-feedback">
+                        <span *ngIf="userForm.get('lastName')?.errors?.['maxlength']">{{ 'VALIDATION.LAST_NAME_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Language Preference -->
+                <div class="form-group col-md-6">
+                    <label for="languageCode">{{ 'USER_FORM.LANG_PREF' | transloco }} <span class="text-danger">*</span></label>
+                    <select id="languageCode" formControlName="languageCode" class="form-control"
+                        [class.is-invalid]="userForm.get('languageCode')?.touched && userForm.get('languageCode')?.invalid">
+                        <option *ngFor="let lang of languages" [ngValue]="lang.value">{{ lang.label | transloco }}</option>
+                    </select>
+                    <div class="invalid-feedback">{{ 'VALIDATION.LANG_REQUIRED' | transloco }}</div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group col-md-6" *ngIf="!isEdit || userForm.get('password')?.value">
+                    <label for="password">{{ 'USER_FORM.PASSWORD' | transloco }} {{ !isEdit ? '*' : '' }}</label>
+                    <input type="password" id="password" formControlName="password" class="form-control"
+                        [class.is-invalid]="userForm.get('password')?.touched && userForm.get('password')?.invalid"
+                        [placeholder]="'USER_FORM.PASS_PLACEHOLDER' | transloco">
+                    <div class="invalid-feedback">
+                        <span *ngIf="userForm.get('password')?.errors?.['required']">{{ 'VALIDATION.PASSWORD_REQUIRED' | transloco }}</span>
+                        <span *ngIf="userForm.get('password')?.errors?.['minlength']">{{ 'VALIDATION.PASSWORD_MIN_LENGTH' | transloco }}</span>
+                        <span *ngIf="userForm.get('password')?.errors?.['maxlength']">{{ 'VALIDATION.PASSWORD_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group col-md-6" *ngIf="!isEdit || userForm.get('password')?.value">
+                    <label for="confirmPassword">{{ 'USER_FORM.CONFIRM_PASS' | transloco }} {{ !isEdit ? '*' : '' }}</label>
+                    <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control"
+                        [class.is-invalid]="userForm.get('confirmPassword')?.touched && (userForm.get('confirmPassword')?.invalid || userForm.hasError('passwordMismatch'))"
+                        [placeholder]="'USER_FORM.CONFIRM_PASS_PLACEHOLDER' | transloco">
+                    <div class="invalid-feedback">
+                        <span *ngIf="userForm.get('confirmPassword')?.errors?.['required']">{{ 'VALIDATION.CONFIRM_REQUIRED' | transloco }}</span>
+                        <span *ngIf="userForm.hasError('passwordMismatch')">{{ 'VALIDATION.PASSWORD_MISMATCH' | transloco }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+            <div class="form-group d-flex justify-content-end mb-0">
+                <button type="button" routerLink="/users" class="btn btn-sm btn-danger mr-2 shadow-sm font-weight-bold">
+                    {{ 'COMMON.CANCEL' | transloco }}
+                </button>
+                <button type="submit" class="btn btn-sm btn-success shadow-sm font-weight-bold" [disabled]="submitting">
+                    {{ submitting ? ('USER_FORM.SAVING' | transloco) : (isEdit ? ('USER_FORM.UPDATE_USER' | transloco) : ('USER_FORM.ADD_USER' | transloco)) }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal shadow" [class.show]="showSuccessModal" [style.display]="showSuccessModal ? 'block' : 'none'"
+    [style.opacity]="showSuccessModal ? '1' : '0'" tabindex="-1" role="dialog" aria-labelledby="successModalLabel"
+    aria-hidden="true" style="background: rgba(0,0,0,0.5); z-index: 1050;">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-success text-white py-2">
+                <h6 class="modal-title font-weight-bold" id="successModalLabel">
+                    <i class="fas fa-check-circle mr-2"></i> {{ 'COMMON.SUCCESS' | transloco }}
+                </h6>
+            </div>
+            <div class="modal-body text-center p-4">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle text-success fa-4x mb-3 animate__animated animate__bounceIn"></i>
+                </div>
+                <h6 class="font-weight-bold text-gray-800">{{ successMessage }}</h6>
+                <p class="text-muted small">{{ 'USER_FORM.REDIRECT_INFO' | transloco }}</p>
+            </div>
+            <div class="modal-footer border-top-0 d-flex justify-content-center pb-4">
+                <button type="button" class="btn btn-success shadow-sm px-4" (click)="onSuccessModalClose()">
+                    {{ 'COMMON.GREAT_THANKS' | transloco }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="LoanManagement.Api/LoanManagement.Api.csproj" />
+  <Project Path="LoanManagement.Application/LoanManagement.Application.csproj" />
+  <Project Path="LoanManagement.Domain/LoanManagement.Domain.csproj" />
+  <Project Path="LoanManagement.Infrastructure/LoanManagement.Infrastructure.csproj" />
+</Solution>

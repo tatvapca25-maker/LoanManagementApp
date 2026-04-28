@@ -1,0 +1,124 @@
+<!-- Sidebar -->
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion h-100" [class.toggled]="toggled"
+  id="accordionSidebar">
+  <!-- Sidebar - Brand -->
+  <a class="sidebar-brand d-flex align-items-center justify-content-center" routerLink="/dashboard">
+    <div class="sidebar-brand-icon">
+      <i class="fas fa-hand-holding-usd"></i>
+    </div>
+    <div class="sidebar-brand-text mx-3">{{ 'APP_NAME' | transloco }}</div>
+  </a>
+
+  <!-- Divider -->
+  <hr class="sidebar-divider my-0" />
+
+  <!-- Nav Items -->
+  @for (item of navItems; track item.label) {
+  <li class="nav-item" [class.active]="isItemActive(item)">
+    <a *ngIf="item.route && !item.children" class="nav-link" [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebarOnMobile()">
+      <i [class]="item.icon"></i>
+      <span>{{ item.label.toUpperCase() | transloco }}</span>
+    </a>
+    <a *ngIf="item.action" class="nav-link" href="#" (click)="onAction(item.action, $event); closeSidebarOnMobile()">
+      <i [class]="item.icon"></i>
+      <span>{{ item.label.toUpperCase() | transloco }}</span>
+    </a>
+    <a *ngIf="item.children" class="nav-link" [class.collapsed]="!isItemToggled(item.label)" href="#" 
+       (click)="toggleItem(item.label, $event)" 
+       [attr.data-toggle]="'collapse'" 
+       [attr.data-target]="'#' + getItemId(item.label)"
+       [attr.aria-expanded]="isItemToggled(item.label)" 
+       [attr.aria-controls]="getItemId(item.label)">
+      <i [class]="item.icon"></i>
+      <span>{{ item.label.toUpperCase() | transloco }}</span>
+    </a>
+    <div *ngIf="item.children" [id]="getItemId(item.label)" class="collapse" [class.show]="isItemToggled(item.label)" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+      <div class="bg-white py-2 collapse-inner rounded">
+        @for (child of item.children; track child.label) {
+          @if (child.route) {
+            <a class="collapse-item d-flex align-items-center" [routerLink]="child.route" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebarOnMobile()">
+              <i [class]="child.icon" class="mr-2 fa-fw"></i> <span>{{ child.label.toUpperCase() | transloco }}</span>
+            </a>
+          } @else if (child.action) {
+            <a class="collapse-item d-flex align-items-center" href="#" (click)="onAction(child.action, $event); closeSidebarOnMobile()">
+              <i [class]="child.icon" class="mr-2 fa-fw"></i> <span>{{ child.label.toUpperCase() | transloco }}</span>
+            </a>
+          }
+        }
+      </div>
+    </div>
+  </li>
+  }
+
+
+  <!-- Divider -->
+  <hr class="sidebar-divider d-none d-md-block" />
+
+  <!-- Sidebar Toggler -->
+  <div class="text-center d-none d-md-inline">
+    <button class="rounded-circle border-0" id="sidebarToggle" (click)="onToggle()"></button>
+  </div>
+</ul>
+
+<!-- Change Password Modal -->
+<div class="modal shadow" [class.show]="showChangePasswordModal" [style.display]="showChangePasswordModal ? 'block' : 'none'"
+    [style.opacity]="showChangePasswordModal ? '1' : '0'" tabindex="-1" role="dialog" aria-hidden="true"
+    style="background: rgba(0,0,0,0.5); z-index: 1050;">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow-lg" style="color: #5a5c69;">
+            <div class="modal-header bg-primary text-white py-2">
+                <h6 class="modal-title font-weight-bold text-uppercase">{{ 'AUTH.CHANGE_PASSWORD' | transloco }}</h6>
+                <button type="button" class="close text-white" (click)="closeChangePassword()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-4 text-left">
+                <div *ngIf="cpSuccessMessage" class="alert alert-success small mb-3">
+                    <i class="fas fa-check-circle mr-1"></i> {{ cpSuccessMessage }}
+                </div>
+                <div *ngIf="cpErrorMessage" class="alert alert-danger small mb-3">
+                    <i class="fas fa-exclamation-circle mr-1"></i> {{ cpErrorMessage }}
+                </div>
+
+                <form [formGroup]="changePasswordForm" (ngSubmit)="onChangePasswordSubmit()" class="text-left w-100">
+                    <div class="form-group mb-3">
+                        <label class="small font-weight-bold">{{ 'AUTH.CURRENT_PASSWORD' | transloco }}</label>
+                        <input type="password" formControlName="currentPassword" class="form-control form-control-sm"
+                            [class.is-invalid]="changePasswordForm.get('currentPassword')?.touched && changePasswordForm.get('currentPassword')?.invalid"
+                            [placeholder]="'AUTH.ENTER_CURRENT_PASSWORD' | transloco">
+                        <div class="invalid-feedback small">
+                            {{ 'VALIDATION.PASSWORD_REQUIRED' | transloco }}
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="small font-weight-bold">{{ 'AUTH.NEW_PASSWORD' | transloco }}</label>
+                        <input type="password" formControlName="newPassword" class="form-control form-control-sm"
+                            [class.is-invalid]="changePasswordForm.get('newPassword')?.touched && changePasswordForm.get('newPassword')?.invalid"
+                            [placeholder]="'AUTH.ENTER_NEW_PASSWORD' | transloco">
+                        <div class="invalid-feedback small">
+                            {{ 'VALIDATION.PASSWORD_REQUIRED' | transloco }}
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="small font-weight-bold">{{ 'AUTH.CONFIRM_NEW_PASSWORD' | transloco }}</label>
+                        <input type="password" formControlName="confirmNewPassword" class="form-control form-control-sm"
+                            [class.is-invalid]="changePasswordForm.get('confirmNewPassword')?.touched && (changePasswordForm.get('confirmNewPassword')?.invalid || changePasswordForm.hasError('mismatch'))"
+                            [placeholder]="'AUTH.CONFIRM_NEW_PASSWORD' | transloco">
+                        <div class="invalid-feedback small">
+                            <span *ngIf="changePasswordForm.get('confirmNewPassword')?.errors?.['required']">{{ 'VALIDATION.CONFIRM_REQUIRED' | transloco }}</span>
+                            <span *ngIf="changePasswordForm.hasError('mismatch')">{{ 'VALIDATION.PASSWORD_MISMATCH' | transloco }}</span>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="button" class="btn btn-secondary btn-sm mr-2" (click)="closeChangePassword()" [disabled]="changingPassword">{{ 'COMMON.CANCEL' | transloco }}</button>
+                        <button type="submit" class="btn btn-primary btn-sm px-4" [disabled]="changingPassword || changePasswordForm.invalid">
+                            <span *ngIf="!changingPassword">{{ 'AUTH.CHANGE_PASSWORD' | transloco }}</span>
+                            <span *ngIf="changingPassword" class="spinner-border spinner-border-sm mr-1"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End of Sidebar -->

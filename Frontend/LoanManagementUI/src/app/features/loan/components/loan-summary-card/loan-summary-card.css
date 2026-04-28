@@ -1,0 +1,98 @@
+.btn-xs {
+    padding: .15rem .5rem;
+    font-size: .75rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+}
+
+.text-xs {
+    font-size: 0.75rem;
+}
+
+.letter-spacing-1 {
+    letter-spacing: 0.05rem;
+}
+
+.border-left-primary {
+    border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-left-info {
+    border-left: 0.25rem solid #36b9cc !important;
+}
+
+.bg-info-20 {
+    background-color: rgba(54, 185, 204, 0.1);
+}
+
+.border-dashed {
+    border-style: dashed !important;
+}
+
+.h6.small {
+    font-size: 0.85rem;
+}
+
+.card-header {
+    background-color: #f8f9fc !important;
+}
+
+.opacity-5 {
+    opacity: 0.5;
+}
+
+.shadow-xs {
+    box-shadow: 0 0.1rem 0.1rem 0 rgba(0,0,0,0.05);
+}
+
+.document-item a:hover {
+    border-color: #4e73df !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 0.5rem 0 rgba(0,0,0,0.1);
+    transition: all 0.2s;
+}
+
+.overflow-auto::-webkit-scrollbar {
+    height: 4px;
+}
+
+.overflow-auto::-webkit-scrollbar-thumb {
+    background: #dddfeb;
+    border-radius: 10px;
+}
+
+.overflow-auto::-webkit-scrollbar-track {
+    background: #f8f9fc;
+}
+
+.line-height-compact {
+    line-height: 1.4;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 1023px) {
+    .row > .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-header h6 {
+        font-size: 0.75rem !important;
+    }
+    
+    .card-body {
+        padding: 1rem !important;
+    }
+    
+    .table-responsive table {
+        font-size: 0.7rem !important;
+    }
+    
+    .badge {
+        font-size: 0.5rem !important;
+    }
+}
+

@@ -1,0 +1,88 @@
+<div class="reports">
+  <h2>Reports</h2>
+
+  <section>
+    <h3>Daily Collection</h3>
+    <label>From: <input type="date" [(ngModel)]="fromDate" /></label>
+    <label>To: <input type="date" [(ngModel)]="toDate" /></label>
+    <button (click)="loadDaily()" [disabled]="loading">Load</button>
+
+    <table *ngIf="dailyCollection.length">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Total Transactions</th>
+          <th>Total Collection</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of dailyCollection">
+          <td>{{ r.paymentDate | date }}</td>
+          <td>{{ r.totalTransactions }}</td>
+          <td>{{ r.totalCollection | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h3>Customer Transaction History</h3>
+    <label>CustomerId: <input type="text" [(ngModel)]="customerId" /></label>
+    <label>From: <input type="date" [(ngModel)]="fromDate" /></label>
+    <label>To: <input type="date" [(ngModel)]="toDate" /></label>
+    <button (click)="loadCustomerHistory()" [disabled]="loading">Load</button>
+
+    <table *ngIf="customerHistory.length">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Loan</th>
+          <th>Payment Date</th>
+          <th>Interest Paid</th>
+          <th>Payment Mode</th>
+          <th>Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of customerHistory">
+          <td>{{ r.fullName }}</td>
+          <td>{{ r.accountNumber }}</td>
+          <td>{{ r.paymentDate | date }}</td>
+          <td>{{ r.interestPaid | number:'1.2-2' }}</td>
+          <td>{{ r.paymentMode }}</td>
+          <td>{{ r.referenceNo }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h3>Loan Closure</h3>
+    <label>From: <input type="date" [(ngModel)]="fromDate" /></label>
+    <label>To: <input type="date" [(ngModel)]="toDate" /></label>
+    <button (click)="loadLoanClosure()" [disabled]="loading">Load</button>
+
+    <table *ngIf="loanClosure.length">
+      <thead>
+        <tr>
+          <th>Loan</th>
+          <th>Customer</th>
+          <th>Principal</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Total Paid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of loanClosure">
+          <td>{{ r.accountNumber }}</td>
+          <td>{{ r.fullName }}</td>
+          <td>{{ r.principalAmount | number:'1.2-2' }}</td>
+          <td>{{ r.startDate | date }}</td>
+          <td>{{ r.endDate | date }}</td>
+          <td>{{ r.totalPaid | number:'1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

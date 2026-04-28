@@ -1,0 +1,4 @@
+<button type="button" [disabled]="isCooldown" (click)="resendOtp()">
+  <span *ngIf="!isCooldown">Resend OTP</span>
+  <span *ngIf="isCooldown">Resend in {{ countdown }} sec</span>
+</button>

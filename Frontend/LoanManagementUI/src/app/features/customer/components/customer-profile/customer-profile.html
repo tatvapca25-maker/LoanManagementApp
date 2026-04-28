@@ -1,0 +1,146 @@
+<!-- Custom Background Header -->
+<div class="profile-header bg-primary shadow-sm">
+    <div class="container py-4">
+        <div class="d-flex align-items-center mb-2">
+            <button class="btn btn-link text-white p-0 mr-3" (click)="goBack()">
+                <i class="fas fa-arrow-left fa-lg"></i>
+            </button>
+            <h4 class="text-white font-weight-bold mb-0">{{ 'CUSTOMER_PROFILE.TITLE' | transloco }}</h4>
+        </div>
+        <p class="text-white-50 mb-0 small">{{ 'CUSTOMER_PROFILE.SUBTITLE' | transloco }}</p>
+    </div>
+</div>
+
+<div class="container mt-n4 pb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Registration Details Card -->
+            <div class="card shadow border-0 rounded-lg overflow-hidden">
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Loading State -->
+                    <div *ngIf="loading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p class="text-muted mt-2 small">{{ 'CUSTOMER_PROFILE.FETCHING_PROFILE' | transloco }}</p>
+                    </div>
+
+                    <!-- Alerts -->
+                    <div *ngIf="successMessage"
+                        class="alert alert-success border-0 shadow-sm mb-4 d-flex align-items-center">
+                        <i class="fas fa-check-circle mr-2"></i> {{ successMessage }}
+                    </div>
+                    <div *ngIf="errorMessage"
+                        class="alert alert-danger border-0 shadow-sm mb-4 d-flex align-items-center">
+                        <i class="fas fa-exclamation-triangle mr-2"></i> {{ errorMessage }}
+                    </div>
+
+                    <form *ngIf="!loading" [formGroup]="profileForm">
+                        <div class="row">
+                            <!-- Left Column: Avatar & Summary -->
+                            <div class="col-md-4 text-center mb-4 mb-md-0 border-right">
+                                <div class="avatar-container mb-3 mx-auto position-relative">
+                                    <div class="avatar-circle bg-light border shadow-sm">
+                                        <i class="fas fa-user fa-3x text-primary"></i>
+                                    </div>
+                                    <span class="status-circle" title="Account Active"></span>
+                                </div>
+                                <h5 class="font-weight-bold text-gray-800 mb-1">{{ customer?.fullName }}</h5>
+                            </div>
+
+                            <!-- Right Column: Form Fields -->
+                            <div class="col-md-8 pl-md-4">
+                                <div class="section-title mb-4 border-bottom pb-2">
+                                    <h6 class="text-primary font-weight-bold mb-0">{{ 'CUSTOMER_PROFILE.PERSONAL_INFO' | transloco }}</h6>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="small font-weight-bold text-gray-600 mb-1">{{ 'CUSTOMER_FORM.FULL_NAME' | transloco }}</label>
+                                    <div class="input-group shadow-xs">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-white border-right-0"><i
+                                                    class="fas fa-user-tag text-muted fa-xs"></i></span>
+                                        </div>
+                                        <input type="text" formControlName="fullName"
+                                            class="form-control border-left-0 pl-1" [placeholder]="'CUSTOMER_FORM.NAME_PLACEHOLDER' | transloco">
+                                    </div>
+                                    <div *ngIf="profileForm.get('fullName')?.touched && profileForm.get('fullName')?.invalid"
+                                        class="text-danger x-small mt-1 px-2">
+                                        <div *ngIf="profileForm.get('fullName')?.errors?.['required']">{{ 'VALIDATION.FULL_NAME_REQUIRED' | transloco }}</div>
+                                        <div *ngIf="profileForm.get('fullName')?.errors?.['minlength']">{{ 'VALIDATION.FIRST_NAME_MIN_LENGTH' | transloco }}</div>
+                                        <div *ngIf="profileForm.get('fullName')?.errors?.['maxlength']">{{ 'VALIDATION.FULL_NAME_MAX_LENGTH' | transloco }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small font-weight-bold text-gray-600 mb-1">{{ 'CUSTOMER_FORM.MOBILE_NUMBER' | transloco }}</label>
+                                        <div class="input-group shadow-xs">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text bg-white border-right-0"><i
+                                                        class="fas fa-phone text-muted fa-xs"></i></span>
+                                            </div>
+                                            <input type="text" formControlName="mobile"
+                                                class="form-control border-left-0 pl-1" [placeholder]="'CUSTOMER_FORM.MOBILE_PLACEHOLDER' | transloco">
+                                        </div>
+                                        <div *ngIf="profileForm.get('mobile')?.touched && profileForm.get('mobile')?.errors?.['pattern']"
+                                            class="text-danger x-small mt-1 px-2">{{ 'VALIDATION.INVALID_MOBILE' | transloco }}</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="small font-weight-bold text-gray-600 mb-1">{{ 'CUSTOMER_FORM.CITY' | transloco }}</label>
+                                        <div class="input-group shadow-xs">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text bg-white border-right-0"><i
+                                                        class="fas fa-city text-muted fa-xs"></i></span>
+                                            </div>
+                                            <input type="text" formControlName="city"
+                                                class="form-control border-left-0 pl-1" [placeholder]="'CUSTOMER_FORM.CITY_PLACEHOLDER' | transloco">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-3">
+                                    <label class="small font-weight-bold text-gray-600 mb-1">{{ 'CUSTOMER_FORM.LANG_PREF' | transloco }}</label>
+                                    <div class="input-group shadow-xs">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-white border-right-0"><i
+                                                    class="fas fa-language text-muted fa-xs"></i></span>
+                                        </div>
+                                        <select formControlName="languageCode"
+                                            class="form-control border-left-0 pl-1 shadow-none">
+                                            <option *ngFor="let lang of languages" [ngValue]="lang.value">{{ lang.label | transloco }}</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mb-4">
+                                    <label class="small font-weight-bold text-gray-600 mb-1">{{ 'CUSTOMER_FORM.ADDRESS' | transloco }}</label>
+                                    <textarea formControlName="address" class="form-control shadow-xs" rows="3"
+                                        [placeholder]="'CUSTOMER_FORM.ADDRESS_PLACEHOLDER' | transloco"></textarea>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center pt-3 mt-4 border-top">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm px-4 font-weight-bold"
+                                        (click)="goBack()">
+                                        {{ 'COMMON.CANCEL' | transloco }}
+                                    </button>
+                                    <button type="submit" class="btn btn-primary btn-sm px-5 font-weight-bold shadow-sm"
+                                        [disabled]="submitting || profileForm.pristine || profileForm.invalid">
+                                        <span *ngIf="!submitting"><i class="fas fa-save mr-2"></i> {{ 'CUSTOMER_PROFILE.UPDATE_PROFILE' | transloco }}</span>
+                                        <span *ngIf="submitting" class="spinner-border spinner-border-sm"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Help Text -->
+            <div class="text-center mt-4">
+                <p class="small text-muted mb-0">{{ 'CUSTOMER_PROFILE.HELP_TEXT' | transloco }}</p>
+                <p class="small text-muted font-italic">{{ 'CUSTOMER_PROFILE.NEED_HELP' | transloco }} <a href="#" class="text-primary">{{ 'CUSTOMER_PROFILE.CONTACT_SUPPORT' | transloco }}</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

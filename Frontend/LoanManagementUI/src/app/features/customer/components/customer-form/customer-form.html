@@ -1,0 +1,145 @@
+<!-- Loader -->
+<div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">{{ 'PLEASE_WAIT' | transloco }}</span>
+    </div>
+</div>
+
+<div class="card shadow mb-4 border-0" *ngIf="!loading">
+    <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-white border-bottom">
+        <h6 class="m-0 font-weight-bold text-primary">
+            {{ isEdit ? ('CUSTOMER_FORM.EDIT_TITLE' | transloco) : ('CUSTOMER_FORM.REGISTER_TITLE' | transloco) }}
+        </h6>
+        <button type="button" routerLink="/customers" class="btn btn-sm btn-secondary shadow-sm font-weight-bold">
+            <i class="fas fa-arrow-left fa-sm text-white-50 mr-1"></i> {{ 'CUSTOMER_FORM.RETURN_TO_LIST' | transloco }}
+        </button>
+    </div>
+
+    <div class="card-body p-4">
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage"
+            class="alert alert-danger alert-dismissible fade show mb-4 small d-flex align-items-center shadow-sm"
+            role="alert">
+            <i class="fas fa-exclamation-circle mr-2 fa-lg"></i>
+            <div>{{ errorMessage }}</div>
+            <button type="button" class="close" (click)="errorMessage = ''">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+
+        <!-- Inactive Notice -->
+        <div *ngIf="isEdit && customerForm.disabled && !loading"
+            class="alert alert-warning small py-2 mb-4 d-flex align-items-center shadow-sm" role="alert">
+            <i class="fas fa-info-circle mr-2 fa-lg"></i>
+            <div>{{ 'CUSTOMER_FORM.INACTIVE_NOTICE' | transloco }}</div>
+        </div>
+
+        <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+            <div class="row">
+                <!-- Name -->
+                <div class="form-group col-md-6">
+                    <label for="fullName">{{ 'CUSTOMER_FORM.FULL_NAME' | transloco }} <span class="text-danger">*</span></label>
+                    <input type="text" id="fullName" formControlName="fullName" class="form-control"
+                        [placeholder]="'CUSTOMER_FORM.NAME_PLACEHOLDER' | transloco"
+                        [class.is-invalid]="customerForm.get('fullName')?.touched && customerForm.get('fullName')?.invalid">
+                    <div class="invalid-feedback">
+                        <span *ngIf="customerForm.get('fullName')?.errors?.['required']">{{ 'VALIDATION.FULL_NAME_REQUIRED' | transloco }}</span>
+                        <span *ngIf="customerForm.get('fullName')?.errors?.['maxlength']">{{ 'VALIDATION.FULL_NAME_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Contact -->
+                <div class="form-group col-md-6">
+                    <label for="mobile">{{ 'CUSTOMER_FORM.MOBILE_NUMBER' | transloco }} <span class="text-danger">*</span></label>
+                    <input type="text" id="mobile" formControlName="mobile" class="form-control"
+                        [placeholder]="'CUSTOMER_FORM.MOBILE_PLACEHOLDER' | transloco"
+                        [class.is-invalid]="customerForm.get('mobile')?.touched && customerForm.get('mobile')?.invalid">
+                    <div class="invalid-feedback">
+                        <span *ngIf="customerForm.get('mobile')?.errors?.['required']">{{ 'VALIDATION.MOBILE_REQUIRED' | transloco }}</span>
+                        <span *ngIf="customerForm.get('mobile')?.errors?.['pattern']">{{ 'VALIDATION.INVALID_MOBILE' | transloco }}</span>
+                        <span *ngIf="customerForm.get('mobile')?.errors?.['maxlength']">{{ 'VALIDATION.MOBILE_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="city">{{ 'CUSTOMER_FORM.CITY' | transloco }}</label>
+                    <div class="autocomplete-container">
+                        <input type="text" id="city" formControlName="city" class="form-control"
+                            [placeholder]="'CUSTOMER_FORM.CITY_PLACEHOLDER' | transloco" autocomplete="off"
+                            [class.is-invalid]="customerForm.get('city')?.touched && customerForm.get('city')?.invalid">
+
+                        <!-- Suggestions Dropdown -->
+                        <div class="autocomplete-dropdown" *ngIf="citySuggestions.length > 0">
+                            <div class="autocomplete-item" *ngFor="let city of citySuggestions"
+                                (click)="selectCity(city)">
+                                <i class="fas fa-map-marker-alt"></i> {{ city }}
+                            </div>
+                        </div>
+
+                        <!-- Searching Spinner -->
+                        <div *ngIf="isSearchingCities" class="position-absolute" style="right: 15px; top: 10px;">
+                            <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                <span class="sr-only">{{ 'SEARCH' | transloco }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="invalid-feedback"
+                        [class.d-block]="customerForm.get('city')?.touched && customerForm.get('city')?.invalid">
+                        <span *ngIf="customerForm.get('city')?.errors?.['maxlength']">{{ 'VALIDATION.CITY_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+
+                <!-- Language Preference -->
+                <div class="form-group col-md-6">
+                    <label for="languageCode">{{ 'CUSTOMER_FORM.LANG_PREF' | transloco }} <span class="text-danger">*</span></label>
+                    <select id="languageCode" formControlName="languageCode" class="form-control"
+                        [class.is-invalid]="customerForm.get('languageCode')?.touched && customerForm.get('languageCode')?.invalid">
+                        <option *ngFor="let lang of languages" [ngValue]="lang.value">{{ lang.label | transloco }}</option>
+                    </select>
+                    <div class="invalid-feedback">{{ 'VALIDATION.LANG_REQUIRED' | transloco }}</div>
+                </div>
+
+                <!-- Address -->
+                <div class="form-group col-md-12">
+                    <label for="address">{{ 'CUSTOMER_FORM.ADDRESS' | transloco }}</label>
+                    <textarea id="address" formControlName="address" class="form-control" rows="2"
+                        [placeholder]="'CUSTOMER_FORM.ADDRESS_PLACEHOLDER' | transloco"
+                        [class.is-invalid]="customerForm.get('address')?.touched && customerForm.get('address')?.invalid"></textarea>
+                    <div class="invalid-feedback">
+                        <span *ngIf="customerForm.get('address')?.errors?.['maxlength']">{{ 'VALIDATION.ADDRESS_MAX_LENGTH' | transloco }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="mt-4">
+            <div class="form-group d-flex justify-content-end mb-0 mt-4">
+                <button type="button" routerLink="/customers"
+                    class="btn btn-sm btn-light border mr-2 shadow-sm font-weight-bold text-gray-800">
+                    {{ 'COMMON.CANCEL' | transloco }}
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary shadow-sm font-weight-bold px-4"
+                    [disabled]="submitting || customerForm.disabled">
+                    {{ submitting ? ('COMMON.PROCESSING' | transloco) : (isEdit ? ('CUSTOMER_FORM.SAVE_CHANGES' | transloco) : ('CUSTOMER_FORM.REGISTER_CUSTOMER' | transloco)) }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal shadow" [class.show]="showSuccessModal" [style.display]="showSuccessModal ? 'block' : 'none'"
+    [style.opacity]="showSuccessModal ? '1' : '0'" tabindex="-1" role="dialog" aria-hidden="true"
+    style="background: rgba(0,0,0,0.4); z-index: 1050;">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content border-0 shadow-lg text-center p-4">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success fa-4x animate__animated animate__zoomIn"></i>
+            </div>
+            <h6 class="font-weight-bold text-gray-800">{{ successMessage }}</h6>
+            <p class="text-muted small">{{ 'CUSTOMER_FORM.REDIRECT_INFO' | transloco }}</p>
+            <div class="mt-4">
+                <button type="button" class="btn btn-success btn-sm shadow-sm px-5"
+                    (click)="onSuccessModalClose()">{{ 'CUSTOMER_FORM.FINISH' | transloco }}</button>
+            </div>
+        </div>
+    </div>
+</div>

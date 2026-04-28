@@ -1,0 +1,126 @@
+<div class="bg-gradient-primary min-vh-100">
+  <div class="container pt-5">
+    <div class="row justify-content-center">
+      <div class="col-xl-10 col-lg-12 col-md-9">
+        <div class="card o-hidden border-0 shadow-lg mb-5">
+          <div class="card-body p-0">
+            <div class="row no-gutters" style="min-height: 480px;">
+              <div class="col-lg-6 d-none d-lg-block customer-login-left-panel">
+                <img src="assets/img/Customer-login.png" alt="Customer Login" class="customer-login-img" />
+              </div>
+              <div class="col-lg-6">
+                <div class="p-5">
+                  <div class="text-center mb-4">
+                    <div class="customer-login-icon mb-3">
+                      <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+                    </div>
+                    <h1 class="h4 text-gray-900 mb-1">{{ 'CUSTOMER_LOGIN.TITLE' | transloco }}</h1>
+                    <p class="text-muted small">{{ 'CUSTOMER_LOGIN.SUBTITLE' | transloco }}</p>
+                  </div>
+
+                  <!-- Global Messages -->
+                  <div *ngIf="successMessage" class="alert alert-success p-2 small text-center mb-3 shadow-sm"
+                    role="alert" style="opacity: 0.9;">
+                    <i class="fas fa-check-circle mr-1"></i> {{ successMessage }}
+                  </div>
+                  <div *ngIf="errorMessage" class="alert alert-danger p-2 small text-center mb-3 shadow-sm" role="alert"
+                    style="opacity: 0.9;">
+                    <i class="fas fa-exclamation-triangle mr-1"></i> {{ errorMessage }}
+                  </div>
+
+                  <!-- Step 1: Mobile Number -->
+                  <form [formGroup]="mobileForm" (ngSubmit)="onSendOtp()">
+                    <div class="form-group">
+                      <label for="mobileInput" class="small font-weight-bold text-gray-700">{{ 'CUSTOMER_LOGIN.MOBILE_LABEL' | transloco }}</label>
+                      <div class="input-group"
+                        [class.is-invalid-group]="mobileForm.get('mobile')?.touched && mobileForm.get('mobile')?.invalid">
+                        <div class="input-group-prepend">
+                          <span class="input-group-text bg-light border-right-0"
+                            [class.is-invalid]="mobileForm.get('mobile')?.touched && mobileForm.get('mobile')?.invalid">
+                            <i class="fas fa-phone-alt text-primary"></i>
+                          </span>
+                        </div>
+                        <input type="text" id="mobileInput" class="form-control border-left-0"
+                          [placeholder]="'CUSTOMER_LOGIN.MOBILE_PLACEHOLDER' | transloco" formControlName="mobile" maxlength="15"
+                          [readonly]="otpSent"
+                          [class.is-invalid]="mobileForm.get('mobile')?.touched && mobileForm.get('mobile')?.invalid">
+                        <div class="invalid-feedback pl-3">
+                          <span *ngIf="mobileForm.get('mobile')?.errors?.['required']">{{ 'VALIDATION.MOBILE_REQUIRED' | transloco }}</span>
+                          <span *ngIf="mobileForm.get('mobile')?.errors?.['pattern']">{{ 'VALIDATION.INVALID_MOBILE' | transloco }}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Send OTP Button -->
+                    <button *ngIf="!otpSent" type="submit" [disabled]="isLoading"
+                      class="btn btn-primary btn-user btn-block mt-3">
+                      <span *ngIf="!isLoading">
+                        <i class="fas fa-paper-plane fa-sm mr-1"></i> {{ 'CUSTOMER_LOGIN.SEND_OTP' | transloco }}
+                      </span>
+                      <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+                    </button>
+                  </form>
+
+                  <!-- Step 2: OTP Input (shown after OTP is sent) -->
+                  <div *ngIf="otpSent" class="mt-3">
+                    <form [formGroup]="otpForm" (ngSubmit)="onVerifyOtp()">
+                      <div class="form-group">
+                        <label for="otpInput" class="small font-weight-bold text-gray-700">{{ 'CUSTOMER_LOGIN.ENTER_OTP' | transloco }}</label>
+                        <div class="input-group"
+                          [class.is-invalid-group]="otpForm.get('otp')?.touched && otpForm.get('otp')?.invalid">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text bg-light border-right-0"
+                              [class.is-invalid]="otpForm.get('otp')?.touched && otpForm.get('otp')?.invalid">
+                              <i class="fas fa-key text-primary"></i>
+                            </span>
+                          </div>
+                          <input type="text" id="otpInput" class="form-control border-left-0 otp-input"
+                            [placeholder]="'CUSTOMER_LOGIN.OTP_PLACEHOLDER' | transloco" formControlName="otp" maxlength="8" autocomplete="one-time-code"
+                            [class.is-invalid]="otpForm.get('otp')?.touched && otpForm.get('otp')?.invalid">
+                          <div class="invalid-feedback pl-3">
+                            <span *ngIf="otpForm.get('otp')?.errors?.['required']">{{ 'VALIDATION.OTP_REQUIRED' | transloco }}</span>
+                            <span *ngIf="otpForm.get('otp')?.errors?.['minlength']">{{ 'VALIDATION.OTP_MIN_LENGTH' | transloco }}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button type="submit" [disabled]="isLoading" class="btn btn-success btn-user btn-block mt-3">
+                        <span *ngIf="!isLoading">
+                          <i class="fas fa-check-circle fa-sm mr-1"></i> {{ 'CUSTOMER_LOGIN.VERIFY_OTP' | transloco }}
+                        </span>
+                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"
+                          aria-hidden="true"></span>
+                      </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                      <button type="button" class="btn btn-link btn-sm text-muted p-0 font-weight-bold"
+                        [disabled]="isLoading || resendCooldown > 0"
+                        [style.opacity]="(isLoading || resendCooldown > 0) ? '0.5' : '1'"
+                        [style.cursor]="(isLoading || resendCooldown > 0) ? 'not-allowed' : 'pointer'"
+                        [style.text-decoration]="(isLoading || resendCooldown > 0) ? 'none' : ''"
+                        (click)="onResendOtp()">
+                        <i class="fas fa-redo-alt fa-sm mr-1"></i> <span *ngIf="isLoading"
+                          class="spinner-border spinner-border-sm mr-1" role="status" aria-hidden="true"></span>
+                          {{ (resendCooldown > 0 ? ('CUSTOMER_LOGIN.RESEND_IN' | transloco : { seconds: resendCooldown }) : ('CUSTOMER_LOGIN.RESEND_OTP' | transloco)) }}
+                      </button>
+                    </div>
+                  </div>
+
+                  <hr class="mt-4">
+                  <div class="text-center">
+                    <a class="small text-primary" routerLink="/admin/login" id="adminLoginLink">
+                      <i class="fas fa-user-shield fa-sm mr-1"></i> {{ 'AUTH.LOGIN_AS_ADMIN' | transloco }}
+                    </a>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

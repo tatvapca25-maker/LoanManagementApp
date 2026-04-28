@@ -1,0 +1,95 @@
+.compact-table {
+    font-size: 0.85rem;
+}
+
+.compact-table th, 
+.compact-table td {
+    padding: 0.3rem 0.5rem !important;
+    vertical-align: middle;
+}
+
+.compact-table thead th {
+    font-weight: 600;
+    color: #4e73df;
+    border-bottom: 2px solid #e3e6f0;
+}
+
+.badge {
+    padding: 0.25em 0.5em;
+    font-weight: 600;
+    font-size: 75%;
+}
+
+.btn-sm.rounded-circle {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+}
+
+.btn-sm.rounded-circle i {
+    font-size: 0.65rem;
+}
+
+/* Advanced Search Compact Styles */
+.search-section {
+    font-size: 0.85rem;
+}
+
+.search-section .form-group {
+    margin-bottom: 0.5rem;
+}
+
+.search-section label {
+    font-size: 0.8rem;
+    margin-bottom: 0.1rem;
+    color: #4e73df;
+}
+
+.search-section .form-control {
+    font-size: 0.85rem;
+    height: calc(1.35em + 0.45rem + 2px); /* Denser than standard sm */
+    padding: 0.2rem 0.5rem;
+}
+
+.search-section .btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Sticky Header and Scrollable Body */
+.table-responsive {
+    max-height: calc(100vh - 320px);
+    overflow-y: auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scroll on iOS */
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f8f9fc !important;
+    z-index: 10;
+    border-top: none !important;
+    box-shadow: inset 0 -2px 0 #e3e6f0;
+    white-space: nowrap;
+}
+
+.compact-table td {
+    white-space: nowrap;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .table-responsive {
+        max-height: calc(100vh - 420px);
+    }
+    
+    .search-section .form-group {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* Ensure shadow-sm doesn't overlap with sticky header */
+.table-overlay-container {
+    position: relative;
+}

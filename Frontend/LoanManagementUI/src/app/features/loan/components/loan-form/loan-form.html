@@ -1,0 +1,253 @@
+<div class="card shadow mb-4 border-0">
+  <div class="card-header py-3 bg-white d-flex align-items-center justify-content-between border-bottom-0">
+    <h6 class="m-0 font-weight-bold text-primary">{{ isEdit ? ('LOAN.UPDATE_LOAN' | transloco) : ('LOAN.ADD_NEW_LOAN' | transloco) }}</h6>
+    <button class="btn btn-sm btn-light border shadow-sm text-gray-700 font-weight-bold" routerLink="/loans">
+      <i class="fas fa-arrow-left fa-sm mr-1 opacity-50"></i> {{ 'COMMON.BACK_TO_LIST' | transloco }}
+    </button>
+  </div>
+
+  <div class="card-body px-4 px-md-5 pt-3 pb-4 pb-md-5">
+    <!-- Loading Overlay -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">{{ 'PLEASE_WAIT' | transloco }}</span>
+      </div>
+      <p class="mt-2 text-primary font-weight-bold small">{{ 'LOAN.LOADING_DETAILS' | transloco }}</p>
+    </div>
+
+    <div *ngIf="!loading">
+      <!-- Error Message -->
+      <div *ngIf="errorMessage"
+        class="alert alert-danger alert-dismissible fade show mb-4 small py-2 border-left-danger shadow-sm"
+        role="alert">
+        <strong>{{ 'COMMON.ERROR' | transloco }}!</strong> {{ errorMessage }}
+        <button type="button" class="close py-2" (click)="errorMessage = ''">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+
+        <div class="row">
+          <div class="col-md-4">
+            <!-- Customer Dropdown -->
+            <div class="form-group mb-4 position-relative">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.CUSTOMER' | transloco }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [placeholder]="'LOAN.SEARCH_CUSTOMER' | transloco"
+                [value]="selectedCustomerName"
+                [class.is-invalid]="loanForm.get('customerId')?.touched && loanForm.get('customerId')?.invalid"
+                [class.bg-light]="isEdit" [readonly]="isEdit" (input)="filterCustomers($event)"
+                (click)="!isEdit && toggleDropdown()" (keydown)="onKeydownCustomer($event)" (blur)="onBlurDropdown()">
+              <div class="dropdown-menu w-100 shadow-sm border-0 position-absolute"
+                style="top: 100%; z-index: 1000; max-height: 200px; overflow-y: auto; overflow-x: hidden;" [class.show]="showDropdown">
+                <button type="button" class="dropdown-item py-2 text-truncate" *ngFor="let c of filteredCustomers; let i = index"
+                  [class.active]="i === customerActiveIndex" (mousedown)="selectCustomer(c)" [title]="c.fullName">
+                  {{ c.fullName }}
+                </button>
+                <div *ngIf="filteredCustomers.length === 0" class="dropdown-item py-2 text-muted text-center"
+                  style="cursor: default;">{{ 'LOAN.NO_CUSTOMERS' | transloco }}</div>
+              </div>
+              <div class="invalid-feedback small font-weight-bold d-block"
+                *ngIf="loanForm.get('customerId')?.touched && loanForm.get('customerId')?.errors?.['required']">
+                {{ 'VALIDATION.CUSTOMER_REQUIRED' | transloco }}
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <!-- Loan Type Dropdown -->
+            <div class="form-group mb-4 position-relative">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.LOAN_TYPE' | transloco }} <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" [placeholder]="'LOAN.SEARCH_LOAN_TYPE' | transloco"
+                [value]="selectedLoanTypeName"
+                [class.is-invalid]="loanForm.get('loanTypeId')?.touched && loanForm.get('loanTypeId')?.invalid"
+                [class.bg-light]="isEdit" [readonly]="isEdit" (input)="filterLoanTypes($event)"
+                (click)="!isEdit && toggleLoanTypeDropdown()" (keydown)="onKeydownLoanType($event)"
+                (blur)="onBlurLoanTypeDropdown()">
+              <div class="dropdown-menu w-100 shadow-sm border-0 position-absolute"
+                style="top: 100%; z-index: 1000; max-height: 200px; overflow-y: auto; overflow-x: hidden;"
+                [class.show]="showLoanTypeDropdown">
+                <button type="button" class="dropdown-item py-2 text-truncate" *ngFor="let t of filteredLoanTypes; let i = index"
+                   [class.active]="i === loanTypeActiveIndex" (mousedown)="selectLoanType(t)" [title]="t.name">
+                  {{ t.name }}
+                </button>
+                <div *ngIf="filteredLoanTypes.length === 0" class="dropdown-item py-2 text-muted text-center"
+                  style="cursor: default;">{{ 'LOAN.NO_LOAN_TYPES' | transloco }}</div>
+              </div>
+              <div class="invalid-feedback small font-weight-bold d-block"
+                *ngIf="loanForm.get('loanTypeId')?.touched && loanForm.get('loanTypeId')?.errors?.['required']">
+                {{ 'VALIDATION.LOAN_TYPE_REQUIRED' | transloco }}
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" *ngIf="isEdit">
+            <!-- Account Number (ReadOnly in Edit) -->
+            <div class="form-group mb-4">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.ACCOUNT_NUMBER' | transloco }}</label>
+              <input type="text" formControlName="accountNumber" class="form-control bg-light" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <!-- Start Date -->
+            <div class="form-group mb-4">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.START_DATE' | transloco }} <span class="text-danger">*</span></label>
+              <input type="date" formControlName="startDate" class="form-control"
+                [class.is-invalid]="loanForm.get('startDate')?.touched && loanForm.get('startDate')?.invalid"
+                [class.bg-light]="isEdit" [readonly]="isEdit">
+              <div class="invalid-feedback small font-weight-bold">
+                <span *ngIf="loanForm.get('startDate')?.errors?.['required']">{{ 'VALIDATION.START_DATE_REQUIRED' | transloco }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <!-- Principal Amount -->
+            <div class="form-group mb-4">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.PRINCIPAL_AMOUNT' | transloco }} <span
+                  class="text-danger">*</span></label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text bg-light font-weight-bold text-gray-700"
+                    [class.border-danger]="loanForm.get('principalAmount')?.touched && loanForm.get('principalAmount')?.invalid"
+                    [class.text-danger]="loanForm.get('principalAmount')?.touched && loanForm.get('principalAmount')?.invalid">
+                    <i class="fas fa-rupee-sign"></i>
+                  </span>
+                </div>
+                <input type="number" formControlName="principalAmount" class="form-control border-left-0 pl-0"
+                  [class.is-invalid]="loanForm.get('principalAmount')?.touched && loanForm.get('principalAmount')?.invalid"
+                  [class.bg-light]="isEdit" [readonly]="isEdit" [placeholder]="'LOAN.PRINCIPAL_PLACEHOLDER' | transloco" min="1">
+                <div class="invalid-feedback small font-weight-bold">
+                  <span *ngIf="loanForm.get('principalAmount')?.errors?.['required']">{{ 'VALIDATION.PRINCIPAL_REQUIRED' | transloco }}</span>
+                  <span *ngIf="loanForm.get('principalAmount')?.errors?.['min']">{{ 'VALIDATION.PRINCIPAL_MIN' | transloco }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <!-- Interest Rate -->
+            <div class="form-group mb-4">
+              <label class="small font-weight-bold text-gray-700">{{ 'LOAN.INTEREST_RATE' | transloco }} <span
+                  class="text-danger">*</span></label>
+              <input type="number" formControlName="interestRate" class="form-control"
+                [class.is-invalid]="loanForm.get('interestRate')?.touched && loanForm.get('interestRate')?.invalid"
+                [placeholder]="'LOAN.RATE_PLACEHOLDER' | transloco" min="0" max="100" step="0.01">
+              <div class="invalid-feedback small font-weight-bold">
+                <span *ngIf="loanForm.get('interestRate')?.errors?.['required']">{{ 'VALIDATION.RATE_REQUIRED' | transloco }}</span>
+                <span *ngIf="loanForm.get('interestRate')?.errors?.['min']">{{ 'VALIDATION.RATE_MIN' | transloco }}</span>
+                <span *ngIf="loanForm.get('interestRate')?.errors?.['max']">{{ 'VALIDATION.RATE_MAX' | transloco }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="mt-2 mb-4">
+
+        <h6 class="font-weight-bold text-primary mb-3">{{ 'LOAN.COLLATERAL_DETAILS' | transloco }}</h6>
+
+        <!-- Description Field -->
+        <div class="form-group mb-4">
+          <label class="small font-weight-bold text-gray-700">{{ 'LOAN.DESCRIPTION' | transloco }}</label>
+          <textarea formControlName="description" class="form-control h6 text-gray-800 small" rows="3"
+            [class.is-invalid]="loanForm.get('description')?.touched && loanForm.get('description')?.invalid"
+            [placeholder]="'LOAN.DESC_PLACEHOLDER' | transloco"></textarea>
+          <div class="invalid-feedback small font-weight-bold">
+            <span *ngIf="loanForm.get('description')?.errors?.['maxlength']">{{ 'VALIDATION.DESC_MAX_LENGTH' | transloco }}</span>
+          </div>
+        </div>
+
+        <!-- Multiple file upload -->
+        <div class="form-group mb-4">
+          <div class="custom-file mt-1" style="max-width: 350px;">
+            <input type="file" id="mediaUpload" class="custom-file-input" (change)="onFileSelected($event)" multiple
+              accept=".jpg,.jpeg,.png,.pdf,.doc,.docx" />
+            <label class="custom-file-label text-truncate" for="mediaUpload">{{ 'LOAN.CHOOSE_FILES' | transloco }}</label>
+          </div>
+          <small class="form-text text-muted mt-2">{{ 'LOAN.FILE_LIMIT' | transloco }}</small>
+        </div>
+
+        <div class="document-grid mb-4">
+          <!-- Existing Files (Server) -->
+          <div class="document-item" *ngFor="let file of existingMedia; let i = index">
+            <button type="button" class="document-remove" (click)="removeExistingMedia(i)" [title]="'LOAN.REMOVE' | transloco">
+              <i class="fas fa-times"></i>
+            </button>
+            <a [href]="fileUrlBase + '/' + file.filePath" target="_blank" class="document-box text-decoration-none">
+              <img *ngIf="isImage(file.filePath)" [src]="fileUrlBase + '/' + file.filePath" [alt]="file.displayName">
+              <i *ngIf="!isImage(file.filePath) && file.filePath.toLowerCase().endsWith('.pdf')"
+                class="fas fa-file-pdf text-danger"></i>
+              <i *ngIf="!isImage(file.filePath) && !file.filePath.toLowerCase().endsWith('.pdf')"
+                class="fas fa-file-alt"></i>
+            </a>
+            <div class="document-name" [title]="file.displayName || file.originalName">
+              {{ file.displayName || file.originalName }}
+            </div>
+          </div>
+
+          <!-- Newly Selected Files (Local) -->
+          <div class="document-item" *ngFor="let f of selectedFiles; let i = index">
+            <button type="button" class="document-remove" (click)="removeFile(i)" [title]="'LOAN.REMOVE' | transloco">
+              <i class="fas fa-times text-white"></i>
+            </button>
+            <div class="document-box">
+              <img *ngIf="isLocalImage(f)" [src]="getLocalImageUrl(f)" [alt]="f.name">
+              <i *ngIf="!isLocalImage(f) && f.name.toLowerCase().endsWith('.pdf')"
+                class="fas fa-file-pdf text-danger"></i>
+              <i *ngIf="!isLocalImage(f) && !f.name.toLowerCase().endsWith('.pdf') && f.name.toLowerCase().includes('.doc')"
+                class="fas fa-file-word text-primary"></i>
+              <i *ngIf="!isLocalImage(f) && !f.name.toLowerCase().endsWith('.pdf') && !f.name.toLowerCase().includes('.doc')"
+                class="fas fa-file-upload text-success"></i>
+            </div>
+            <div class="document-name" [title]="f.name">
+              {{ f.name }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="d-flex justify-content-end mt-5 pt-3 border-top">
+          <button type="button" class="btn btn-light shadow-sm border font-weight-bold mr-3 px-4" routerLink="/loans"
+            [disabled]="submitting">
+            {{ 'COMMON.CANCEL' | transloco }}
+          </button>
+          <button type="submit" class="btn btn-primary shadow-sm font-weight-bold px-5" [disabled]="submitting">
+            <span *ngIf="!submitting">
+              <i class="fas fa-save mr-1"></i> {{ isEdit ? ('LOAN.UPDATE_LOAN' | transloco) : ('LOAN.SAVE_LOAN' | transloco) }}
+            </span>
+            <span *ngIf="submitting">
+              <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+              {{ 'COMMON.PROCESSING' | transloco }}
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal Overlay -->
+<div class="modal" [class.show]="showSuccessModal" [style.display]="showSuccessModal ? 'block' : 'none'"
+  [style.opacity]="showSuccessModal ? '1' : '0'" tabindex="-1" role="dialog" aria-hidden="true"
+  style="background: rgba(0,0,0,0.5); z-index: 1060;">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content shadow-lg border-0 text-center p-4 p-md-5 rounded-lg">
+      <div class="mb-4">
+        <div class="rounded-circle bg-success d-inline-flex align-items-center justify-content-center"
+          style="width: 80px; height: 80px;">
+          <i class="fas fa-check fa-3x text-white"></i>
+        </div>
+      </div>
+      <h6 class="font-weight-bold text-gray-800 mb-1">{{ successMessage }}</h6>
+      <div *ngIf="accountNo" class="text-primary font-weight-bold mb-3 small">{{ accountNo }}</div>
+      <p class="text-muted small mb-4 px-3">{{ 'LOAN.SAVE_SUCCESS' | transloco }}</p>
+      <div class="mt-2">
+        <button type="button" class="btn btn-success font-weight-bold px-5 py-2 shadow-sm rounded-pill"
+          (click)="onSuccessModalClose()">{{ 'LOAN.RETURN_TO_LIST' | transloco }}</button>
+      </div>
+    </div>
+  </div>
+</div>

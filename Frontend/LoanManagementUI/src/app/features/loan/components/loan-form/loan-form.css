@@ -1,0 +1,133 @@
+.action-btn {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-file-input:lang(en)~.custom-file-label::after {
+    content: "Browse";
+}
+
+.custom-file-label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 80px;
+}
+
+.modal {
+    display: block;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.border-left-success {
+    border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-danger {
+    border-left: 0.25rem solid #e74a3b !important;
+}
+
+.list-group-sm .list-group-item {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Document Thumbnails Grid */
+.document-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.document-item {
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.document-box {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #eaecf4;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fc;
+    box-shadow: 0 .125rem .25rem 0 rgba(58,59,69,.05);
+    margin-bottom: 8px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.document-box:hover {
+    border-color: #4e73df;
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem 0 rgba(58,59,69,.12);
+}
+
+.document-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.document-box i {
+    font-size: 2.2rem;
+    color: #b7b9cc;
+}
+
+.document-name {
+    font-size: 0.7rem;
+    text-align: center;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #5a5c69;
+    font-weight: 600;
+}
+
+.document-remove {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    z-index: 10;
+    background: #e74a3b;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+.document-remove:hover {
+    background: #be2617;
+    transform: scale(1.1);
+}
+
+.document-remove i {
+    font-size: 0.7rem;
+}

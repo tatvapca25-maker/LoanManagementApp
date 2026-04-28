@@ -1,0 +1,408 @@
+/* Premium Modal Design Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto; /* Allow vertical scroll for long modal content */
+    z-index: 1050;
+    -webkit-overflow-scrolling: touch;
+    outline: 0;
+    transition: opacity 0.15s linear;
+}
+
+
+.modal.show {
+    display: block;
+    opacity: 1;
+}
+
+.modal-content {
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    border: none !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    color: white;
+    padding: 1.25rem 1.5rem !important;
+    border-bottom: none !important;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+}
+
+.modal-title i {
+    font-size: 1.4rem;
+}
+
+.modal-header .close {
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.modal-header .close:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    background-color: #fcfdff;
+    padding: 1.25rem !important; /* Slightly reduced */
+}
+
+/* Summary Card Styling */
+.summary-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0,0,0,0.03);
+    margin-bottom: 0.75rem; /* Reduced from 1rem */
+    overflow: hidden;
+}
+
+.summary-section {
+    padding: 0.75rem 1rem; /* Reduced from 1rem 1.25rem */
+}
+
+.summary-section.border-bottom {
+    border-bottom: 1px solid #f1f3f9 !important;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+}
+
+.icon-box {
+    width: 28px; /* Reduced from 32px */
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.summary-label {
+    font-size: 0.6rem; /* Reduced from 0.65rem */
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #858796;
+    margin-bottom: 1px;
+    display: block;
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 0.85rem; /* Reduced from 0.9rem */
+    font-weight: 600;
+    color: #2e384d;
+    margin-bottom: 0;
+}
+
+.summary-value.highlight {
+    color: #4e73df;
+}
+
+.metric-item {
+    padding: 0.4rem 0.6rem; /* Reduced */
+    border-right: 1px solid #f1f3f9;
+}
+
+.metric-item:last-child {
+    border-right: none;
+}
+
+.metric-label {
+    font-size: 0.65rem; /* Reduced from 0.7rem */
+    font-weight: 600;
+    color: #858796;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.metric-value {
+    font-size: 0.95rem; /* Reduced from 1.1rem */
+    font-weight: 700;
+}
+
+/* Form Styling */
+.form-label {
+    font-size: 0.75rem; /* Reduced from 0.8rem */
+    font-weight: 700;
+    color: #4a5568;
+    margin-bottom: 0.4rem;
+    display: block;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem; /* Reduced from 0.75rem 1rem */
+    font-size: 0.9rem; /* Reduced from 0.95rem */
+    border: 1px solid #e2e8f0;
+    background-color: #fff;
+    color: #2d3748;
+    transition: all 0.2s;
+    height: auto;
+}
+
+.form-control:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+    outline: none;
+}
+
+.form-control.is-invalid {
+    border: 1.5px solid #e74a3b !important;
+    background-image: none !important;
+    padding-right: 0.75rem !important;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 0.2rem rgba(231, 74, 59, 0.25) !important;
+}
+
+/* Remove up/down arrows from number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.input-group-text {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px 0 0 8px;
+    padding: 0.5rem 0.75rem;
+    color: #718096;
+    font-weight: 600;
+}
+
+.input-group .form-control {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Transaction Ledger / Payment History Grid */
+.ledger-container {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    margin-top: 1rem; /* Reduced from 2rem */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.ledger-header {
+    background-color: #f8fafc;
+    padding: 0.65rem 1rem; /* Reduced from 1rem 1.25rem */
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.ledger-title {
+    font-size: 0.8rem; /* Reduced from 0.95rem */
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.ledger-table-wrapper {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #ffffff;
+    border-top: none;
+    border-bottom: 2px solid #f1f5f9;
+    font-size: 0.65rem; /* Reduced from 0.75rem */
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    padding: 0.6rem 1rem; /* Reduced padding */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.table tbody td {
+    padding: 0.65rem 1rem; /* Reduced from 0.85rem */
+    font-size: 0.8rem; /* Reduced from 0.875rem */
+    vertical-align: middle;
+    border-top: 1px solid #f1f5f9;
+    color: #334155;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Footer & Buttons */
+.modal-footer {
+    background-color: #ffffff;
+    padding: 1.25rem 1.5rem !important;
+    border-top: 1px solid #f1f3f9 !important;
+}
+
+.btn {
+    border-radius: 10px;
+    padding: 0.65rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-light {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-light:hover {
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+}
+
+.btn-primary {
+    background-color: #4e73df;
+    border: 1px solid #4e73df;
+    color: white;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: #2e59d9;
+    border-color: #2653d4;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(78, 115, 223, 0.25);
+}
+
+.btn-danger {
+    box-shadow: 0 4px 12px rgba(231, 74, 59, 0.2);
+}
+
+/* Utilities */
+.text-xs { font-size: 0.75rem; }
+.text-xxs { font-size: 0.65rem; }
+.font-weight-bold { font-weight: 700 !important; }
+
+/* Custom Colors for Icons */
+.bg-soft-primary { background-color: rgba(78, 115, 223, 0.1); color: #4e73df; }
+.bg-soft-success { background-color: rgba(28, 200, 138, 0.1); color: #1cc88a; }
+.bg-soft-info { background-color: rgba(54, 185, 204, 0.1); color: #36b9cc; }
+.bg-soft-warning { background-color: rgba(246, 194, 62, 0.1); color: #f6c23e; }
+.bg-soft-danger { background-color: rgba(231, 74, 59, 0.1); color: #e74a3b; }
+.bg-soft-secondary { background-color: rgba(133, 135, 150, 0.1); color: #858796; }
+
+/* Scrollbar styling */
+.ledger-table-wrapper::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ledger-table-wrapper::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.ledger-table-wrapper::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.ledger-table-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Animation */
+.modal.show .modal-dialog {
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Enhancements */
+@media (max-width: 1023px) {
+    .modal-dialog {
+        max-width: 95%;
+    }
+    
+    .summary-section .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-header {
+        padding: 1rem !important;
+    }
+    
+    .modal-title {
+        font-size: 1rem;
+    }
+    
+    .summary-section .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    .summary-item {
+        padding: 0.25rem 0;
+    }
+    
+    .modal-footer {
+        flex-direction: column-reverse;
+        padding: 1rem !important;
+    }
+    
+    .modal-footer .btn {
+        width: 100%;
+        margin: 0.25rem 0 !important;
+    }
+    
+    .ledger-table-wrapper {
+        max-height: 180px;
+    }
+    
+    .table thead th {
+        font-size: 0.55rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .table tbody td {
+        font-size: 0.7rem;
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+

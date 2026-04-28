@@ -1,0 +1,180 @@
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800 font-weight-bold">
+            <i class="fas fa-user-circle mr-2 text-primary"></i>{{ 'NAV.PROFILE' | transloco }}
+        </h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb bg-transparent mb-0 p-0">
+                <li class="breadcrumb-item"><a routerLink="/dashboard">{{ 'NAV.DASHBOARD' | transloco }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ 'NAV.PROFILE' | transloco }}</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Left: Profile Summary Card -->
+        <div class="col-xl-4 col-md-5 d-flex flex-column">
+            <div class="card shadow mb-4 border-bottom-primary overflow-hidden h-100">
+                <div class="card-body p-0">
+                    <div class="profile-header bg-gradient-primary py-5 text-center position-relative">
+                        <div class="avatar-container position-relative mb-3 d-inline-block">
+                            <div class="avatar bg-white rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 120px; height: 120px; border: 5px solid rgba(255,255,255,0.3)">
+                                <i class="fas fa-user fa-5x text-primary opacity-8"></i>
+                            </div>
+                            <span class="status-indicator bg-success position-absolute rounded-circle shadow-sm" style="bottom: 5px; right: 10px; width: 20px; height: 20px; border: 3px solid #fff"></span>
+                        </div>
+                        <h5 class="text-white font-weight-bold mb-1">{{ profileForm.get('firstName')?.value }} {{ profileForm.get('lastName')?.value }}</h5>
+                        <p class="text-white-50 mb-0 small text-uppercase letter-spacing-1">{{ profileForm.get('role')?.value | transloco }}</p>
+                    </div>
+                    
+                    <div class="profile-info-list p-4 bg-white">
+                        <div class="info-item mb-4 pb-3 border-bottom d-flex align-items-center">
+                            <i class="fas fa-envelope text-primary-20 mr-3 fa-lg"></i>
+                            <div>
+                                <small class="text-muted d-block font-weight-bold text-uppercase" style="font-size: 0.65rem;">{{ 'USER_FORM.EMAIL_ADDRESS' | transloco }}</small>
+                                <span class="text-gray-800 font-weight-bold">{{ profileForm.get('emailId')?.value }}</span>
+                            </div>
+                        </div>
+                        <div class="info-item mb-4 pb-3 border-bottom d-flex align-items-center">
+                            <i class="fas fa-user-shield text-info mr-3 fa-lg"></i>
+                            <div>
+                                <small class="text-muted d-block font-weight-bold text-uppercase" style="font-size: 0.65rem;">{{ 'USER_FORM.USER_ROLE' | transloco }}</small>
+                                <span class="badge badge-info px-3 shadow-sm">{{ profileForm.get('role')?.value | transloco }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <!-- Right: Profile Edit Card -->
+        <div class="col-xl-8 col-md-7 d-flex flex-column">
+            <div class="card shadow mb-4 border-left-primary h-100">
+                <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">{{ 'USER_FORM.EDIT_TITLE' | transloco }}</h6>
+                    <div class="text-xs text-muted">{{ 'USER_FORM.REQUIRED_FIELDS' | transloco }}</div>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Loader -->
+                    <div *ngIf="loading" class="text-center py-5">
+                       <div class="spinner-border text-primary" role="status"></div>
+                       <p class="mt-2 text-primary">{{ 'LOAN.LOADING_RECORDS' | transloco }}</p>
+                    </div>
+
+                    <form [formGroup]="profileForm" (ngSubmit)="onSave()" *ngIf="!loading">
+                        
+                        <!-- Notifications -->
+                        <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4 border-left-success" *ngIf="successMessage">
+                            <i class="fas fa-check-circle mr-2"></i> {{ successMessage }}
+                        </div>
+                        <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4 border-left-danger" *ngIf="errorMessage">
+                            <i class="fas fa-exclamation-circle mr-2"></i> {{ errorMessage }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label class="text-gray-700 font-weight-bold small mb-2">{{ 'USER_FORM.FIRST_NAME' | transloco }} <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-right-0"
+                                                [class.border-danger]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched"
+                                                [class.text-danger]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched">
+                                                <i class="fas fa-user fa-xs text-muted"></i>
+                                            </span>
+                                        </div>
+                                        <input type="text" formControlName="firstName" class="form-control bg-white shadow-none" 
+                                               [class.is-invalid]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched"
+                                               [placeholder]="'USER_FORM.FIRST_NAME_PLACEHOLDER' | transloco">
+                                    </div>
+                                    <div class="invalid-feedback d-block" *ngIf="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched">
+                                        <span *ngIf="profileForm.get('firstName')?.errors?.['required']">{{ 'VALIDATION.FIRST_NAME_REQUIRED' | transloco }}</span>
+                                        <span *ngIf="profileForm.get('firstName')?.errors?.['minlength']">{{ 'VALIDATION.FIRST_NAME_MIN_LENGTH' | transloco }}</span>
+                                        <span *ngIf="profileForm.get('firstName')?.errors?.['maxlength']">{{ 'VALIDATION.FIRST_NAME_MAX_LENGTH' | transloco }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-4">
+                                    <label class="text-gray-700 font-weight-bold small mb-2">{{ 'USER_FORM.LAST_NAME' | transloco }} <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-right-0"
+                                                [class.border-danger]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched"
+                                                [class.text-danger]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched">
+                                                <i class="fas fa-user fa-xs text-muted"></i>
+                                            </span>
+                                        </div>
+                                        <input type="text" formControlName="lastName" class="form-control bg-white shadow-none"
+                                               [class.is-invalid]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched"
+                                               [placeholder]="'USER_FORM.LAST_NAME_PLACEHOLDER' | transloco">
+                                    </div>
+                                    <div class="invalid-feedback d-block" *ngIf="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched">
+                                        <span *ngIf="profileForm.get('lastName')?.errors?.['required']">{{ 'VALIDATION.NAME_REQUIRED' | transloco }}</span>
+                                        <span *ngIf="profileForm.get('lastName')?.errors?.['maxlength']">{{ 'VALIDATION.LAST_NAME_MAX_LENGTH' | transloco }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group mb-4">
+                                    <label class="text-gray-600 font-weight-bold small mb-2">{{ 'USER_FORM.EMAIL_ADDRESS' | transloco }}</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-right-0"><i class="fas fa-lock fa-xs text-muted"></i></span>
+                                        </div>
+                                        <input type="email" formControlName="emailId" class="form-control bg-light border-left-0" readonly>
+                                    </div>
+                                    <small class="form-text text-muted mt-2 px-1">
+                                        <i class="fas fa-info-circle mr-1"></i>{{ 'USER_FORM.EMAIL_LOCKED_HINT' | transloco }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group mb-4">
+                                    <label class="text-gray-700 font-weight-bold small mb-2">{{ 'USER_FORM.LANG_PREF' | transloco }} <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-light border-right-0">
+                                                <i class="fas fa-language fa-xs text-muted"></i>
+                                            </span>
+                                        </div>
+                                        <select formControlName="languageCode" class="form-control bg-white shadow-none"
+                                                [class.is-invalid]="profileForm.get('languageCode')?.invalid && profileForm.get('languageCode')?.touched">
+                                            <option *ngFor="let lang of languages" [ngValue]="lang.value">{{ lang.label | transloco }}</option>
+                                        </select>
+                                    </div>
+                                    <div class="invalid-feedback d-block" *ngIf="profileForm.get('languageCode')?.invalid && profileForm.get('languageCode')?.touched">
+                                        <span>{{ 'VALIDATION.LANG_REQUIRED' | transloco }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-end align-items-center">
+                            <button type="button" class="btn btn-secondary mr-2 font-weight-bold shadow-sm px-4" (click)="resetProfile()" [disabled]="profileForm.pristine || submitting">
+                                {{ 'USER_FORM.RESET_CHANGES' | transloco }}
+                            </button>
+                            <button type="submit" class="btn btn-primary font-weight-bold shadow px-5" [disabled]="profileForm.invalid || submitting || profileForm.pristine">
+                                <span *ngIf="!submitting">{{ 'COMMON.UPDATE' | transloco }}</span>
+                                <span *ngIf="submitting" class="spinner-border spinner-border-sm mr-2 text-white"></span>
+                                <span *ngIf="submitting">{{ 'COMMON.PROCESSING' | transloco }}</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

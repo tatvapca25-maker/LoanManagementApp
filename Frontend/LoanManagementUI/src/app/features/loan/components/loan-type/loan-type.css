@@ -1,0 +1,78 @@
+/* Modal styles */
+.modal {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1050;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.modal-header {
+    background-color: #4e73df;
+    color: white;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+.close {
+    color: white;
+    text-shadow: none;
+    opacity: 0.8;
+}
+
+.close:hover {
+    color: white;
+    opacity: 1;
+}
+
+/* Success Modal */
+.success-icon {
+    font-size: 4rem;
+    color: #1cc88a;
+    margin-bottom: 1rem;
+}
+
+/* Table styles */
+.compact-table {
+    font-size: 0.85rem;
+}
+
+.compact-table th, 
+.compact-table td {
+    padding: 0.3rem 0.5rem !important;
+    vertical-align: middle;
+}
+
+.compact-table thead th {
+    font-weight: 600;
+    color: #4e73df;
+    border-bottom: 2px solid #e3e6f0;
+}
+
+.card-header {
+    background-color: white;
+}
+
+.btn-sm.rounded-circle {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-sm.rounded-circle i {
+    font-size: 0.65rem;
+}

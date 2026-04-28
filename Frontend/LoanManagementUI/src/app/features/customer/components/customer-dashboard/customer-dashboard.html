@@ -1,0 +1,63 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand navbar-dark bg-primary shadow-sm px-4 py-2">
+  <span class="navbar-brand font-weight-bold">
+    <i class="fas fa-hand-holding-usd mr-2"></i>{{ 'APP_NAME' | transloco }}
+  </span>
+  <div class="ml-auto d-flex align-items-center">
+    <!-- Language Dropdown -->
+    <div class="dropdown mr-3" [class.show]="langOpen">
+      <button class="btn btn-sm btn-outline-light dropdown-toggle font-weight-bold shadow-sm" 
+              type="button" 
+              (click)="toggleLang($event)"
+              [attr.aria-expanded]="langOpen">
+          <i class="fas fa-globe mr-1"></i>
+          <span>{{ getCurrentLanguage() === 'en' ? 'English' : 'हिंदी' }}</span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-right shadow-sm border-0" [class.show]="langOpen" style="margin-top: 8px;">
+          <a class="dropdown-item py-2" href="javascript:void(0)" (click)="changeLanguage('en')">
+              <span [class.font-weight-bold]="getCurrentLanguage() === 'en'">English</span>
+          </a>
+          <a class="dropdown-item py-2" href="javascript:void(0)" (click)="changeLanguage('hi')">
+              <span [class.font-weight-bold]="getCurrentLanguage() === 'hi'">हिंदी (Hindi)</span>
+          </a>
+      </div>
+    </div>
+
+    <button class="btn btn-sm btn-outline-light mr-2 font-weight-bold shadow-sm" routerLink="/customer/profile">
+      <i class="fas fa-user-circle mr-1"></i> {{ 'PROFILE' | transloco }}
+    </button>
+    <button class="btn btn-sm btn-light font-weight-bold shadow-sm" (click)="logout()">
+      <i class="fas fa-sign-out-alt mr-1"></i> {{ 'LOGOUT' | transloco }}
+    </button>
+  </div>
+</nav>
+
+<div class="container-fluid py-4 px-4" style="background: #f8f9fc; min-height: calc(100vh - 56px);">
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">{{ 'PLEASE_WAIT' | transloco }}</span>
+    </div>
+    <p class="text-muted small mt-2">{{ 'LOAN.LOADING_DETAILS' | transloco }}</p>
+  </div>
+
+  <div *ngIf="errorMessage && !isLoading" class="alert alert-danger py-2 px-3 small shadow-sm">
+      <i class="fas fa-exclamation-circle mr-1"></i> {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !selectedLoan && customerId">
+    <app-loan-list [isCustomerMode]="true" [fixedCustomerId]="customerId" (rowDoubleClicked)="viewLoan($event)"></app-loan-list>
+  </div>
+
+  <div *ngIf="selectedLoan">
+    <div class="mb-3">
+      <button class="btn btn-sm btn-outline-primary shadow-sm font-weight-bold" (click)="backToList()">
+        <i class="fas fa-arrow-left mr-1"></i> {{ 'LOAN.BACK_TO_LIST' | transloco }}
+      </button>
+    </div>
+    <h5 class="font-weight-bold text-gray-800 mb-3 ml-1">{{ 'LOAN.ACCOUNT_NUMBER' | transloco }} #{{ selectedLoan.accountNumber }}</h5>
+    <app-loan-summary-card [loan]="selectedLoan"></app-loan-summary-card>
+  </div>
+
+</div>

@@ -1,0 +1,198 @@
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800 font-weight-bold">{{ 'DASHBOARD' | transloco }}</h1>
+    <div class="d-flex align-items-center">
+        <!-- Language Dropdown -->
+        <div class="dropdown mr-4" [class.show]="langOpen">
+            <button class="btn btn-sm btn-white shadow-sm dropdown-toggle rounded-pill border px-3" 
+                    type="button" 
+                    (click)="toggleLang($event)"
+                    [attr.aria-expanded]="langOpen">
+                <i class="fas fa-globe mr-1 text-primary"></i>
+                <span class="font-weight-bold text-gray-800">{{ (getCurrentLanguage() === 'en' ? 'LANG.ENGLISH' : 'LANG.HINDI') | transloco }}</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-right shadow border-0 animate__animated animate__fadeIn" [class.show]="langOpen">
+                <a class="dropdown-item" href="javascript:void(0)" (click)="changeLanguage('en')">
+                    <span [class.font-weight-bold]="getCurrentLanguage() === 'en'">{{ 'LANG.ENGLISH' | transloco }}</span>
+                </a>
+                <a class="dropdown-item" href="javascript:void(0)" (click)="changeLanguage('hi')">
+                    <span [class.font-weight-bold]="getCurrentLanguage() === 'hi'">{{ 'LANG.HINDI' | transloco }}</span>
+                </a>
+            </div>
+
+        </div>
+
+        <a routerLink="/customers/add"
+            class="d-none d-sm-inline-block btn btn-sm btn-info shadow-sm font-weight-bold mr-2">
+            <i class="fas fa-user-plus fa-sm text-white-50 mr-1"></i> {{ 'ADD_CUSTOMER' | transloco }}
+        </a>
+        <a routerLink="/loans/add" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm font-weight-bold">
+            <i class="fas fa-plus fa-sm text-white-50 mr-1"></i> {{ 'ADD_LOAN' | transloco }}
+        </a>
+    </div>
+</div>
+
+<!-- Loader -->
+<div class="loading-state text-center py-5" *ngIf="isLoading">
+    <div class="spinner-border text-primary shadow-sm" role="status" style="width: 3rem; height: 3rem;"></div>
+    <p class="text-primary mt-3 font-weight-bold animate__animated animate__pulse animate__infinite">{{ 'GATHERING_INSIGHTS' | transloco }}</p>
+</div>
+
+<!-- Content Area -->
+<div *ngIf="!isLoading">
+    <!-- Top Statistics Row -->
+    <div class="row">
+        <!-- Total Loans Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow-sm h-100 py-2 border-0 bg-gradient-primary text-white"
+                style="border-radius: 12px; transition: transform 0.2s;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="opacity: 0.8">{{ 'TOTAL_PORTFOLIOS' | transloco }}</div>
+                            <div class="h3 mb-0 font-weight-bold">{{ totalLoans }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-file-invoice fa-3x" style="opacity: 0.4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Loans Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow-sm h-100 py-2 border-0 bg-gradient-success text-white"
+                style="border-radius: 12px; transition: transform 0.2s;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="opacity: 0.8">{{ 'ACTIVE_LOANS' | transloco }}
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold">{{ activeLoans }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-chart-line fa-3x" style="opacity: 0.4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Principal Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow-sm h-100 py-2 border-0 bg-gradient-info text-white"
+                style="border-radius: 12px; transition: transform 0.2s;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="opacity: 0.8">{{ 'PRINCIPAL_DEBT' | transloco }}</div>
+                            <div class="h3 mb-0 font-weight-bold text-truncate"
+                                title="{{ totalPrincipal | number:'1.0-0' }}"><i class="fas fa-rupee-sign fa-sm"></i> {{
+                                (totalPrincipal > 1000000 ? (totalPrincipal/1000000 | number:'1.2-2') + 'M' :
+                                (totalPrincipal | number:'1.0-0')) }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-coins fa-3x" style="opacity: 0.4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Customers Card -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card shadow-sm h-100 py-2 border-0 bg-gradient-warning text-white"
+                style="border-radius: 12px; transition: transform 0.2s;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-uppercase mb-1" style="opacity: 0.8">{{ 'REGISTERED_CUSTOMERS' | transloco }}</div>
+                            <div class="h3 mb-0 font-weight-bold">{{ totalCustomers }}</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-3x" style="opacity: 0.4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Insights Row -->
+    <div class="row mt-2">
+        <!-- Recent Loans List -->
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+                <div class="card-header py-3 bg-white d-flex flex-row align-items-center justify-content-between"
+                    style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h6 class="m-0 font-weight-bold text-primary"><i
+                            class="fas fa-clock mr-2 text-gray-400"></i>{{ 'RECENTLY_CREATED_LOANS' | transloco }}</h6>
+                    <a routerLink="/loans" class="btn btn-sm btn-link text-primary font-weight-bold">{{ 'VIEW_ALL' | transloco }} <i
+                            class="fas fa-chevron-right fa-xs"></i></a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-muted small text-uppercase">
+                                <tr>
+                                    <th class="pl-4">{{ 'AC_NUMBER' | transloco }}</th>
+                                    <th>{{ 'CUSTOMER' | transloco }}</th>
+                                    <th class="text-right">{{ 'AMOUNT' | transloco }}</th>
+                                    <th class="text-center">{{ 'STATUS' | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let loan of recentLoans" style="transition: background-color 0.2s;">
+                                    <td class="pl-4 font-weight-bold text-gray-800">{{ loan.accountNumber }}</td>
+                                    <td>{{ loan.customerName || loan.customerId }}</td>
+                                    <td class="text-right text-primary font-weight-bold"><i
+                                            class="fas fa-rupee-sign"></i> {{ loan.principalAmount | number:'1.2-2' }}
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge px-2 py-1" [ngClass]="{
+                                            'badge-success': loan.status === 'Active',
+                                            'badge-secondary': loan.status === 'Closed' || loan.status === 'Settled'
+                                        }">{{ (loan.status === 'Active' ? 'ACTIVE' : 'INACTIVE') | transloco }}</span>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="recentLoans.length === 0">
+                                    <td colspan="4" class="text-center py-4 text-muted small">{{ 'NO_RECENT_LOANS' | transloco }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Overview Mini -->
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100" style="border-radius: 12px;">
+                <div class="card-header py-3 bg-white"
+                    style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <h6 class="m-0 font-weight-bold text-primary"><i
+                            class="fas fa-chart-pie mr-2 text-gray-400"></i>{{ 'PORTFOLIO_BREAKDOWN' | transloco }}</h6>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center align-items-center">
+                    <div style="display: block; width: 100%; height: 200px;">
+                        <canvas baseChart [data]="doughnutChartData" [type]="doughnutChartType">
+                        </canvas>
+                    </div>
+
+                    <div class="w-100 mt-2 px-3">
+                        <div class="d-flex justify-content-between mb-2 small text-gray-800">
+                            <span><i class="fas fa-circle text-success mr-2"></i>{{ 'ACTIVE_LOANS' | transloco }}</span>
+                            <span class="font-weight-bold">{{ activeLoans }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2 small text-gray-800">
+                            <span><i class="fas fa-circle text-secondary mr-2"></i>{{ 'CLOSED_SETTLED' | transloco }}</span>
+                            <span class="font-weight-bold">{{ totalLoans - activeLoans }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,193 @@
+@import 'assets/css/style.css';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevent external scroll */
+}
+
+/* Ensure app-root fills the viewport height */
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Responsive Variables & Utilities */
+:root {
+  --mobile-breakpoint: 480px;
+  --tablet-breakpoint: 1023px;
+}
+
+@media (max-width: 1023px) {
+  html {
+    font-size: 14px; /* Slightly smaller base font for mobile/tablet */
+  }
+  
+  .container, .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+  
+  /* Standard buttons get touch-friendly height, excluding small/circle/icon buttons */
+  .btn:not(.btn-sm):not(.rounded-circle):not(.btn-circle) {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  
+  .card-body {
+    padding: 1rem !important;
+  }
+}
+
+/* Prevent horizontal scroll */
+body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+
+/* Ensure the layout components are block/flex elements so they take up their full width/height */
+app-sidebar {
+  display: flex;
+}
+
+#accordionSidebar {
+  flex: 1;
+}
+
+app-topbar {
+  display: block;
+}
+
+/* Sidebar host element must be flex so its inner ul can fill 100% height */
+#wrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#content-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto; /* Enable vertical scroll for content */
+  transition: margin-left 0.3s ease-in-out;
+}
+
+
+/* Mobile Side Nav Overlay */
+@media (max-width: 1023px) {
+  #wrapper.sidebar-toggled app-sidebar {
+    position: fixed;
+    z-index: 1060;
+    height: 100%;
+    left: 0;
+    top: 0;
+  }
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1055;
+  backdrop-filter: blur(2px);
+  cursor: pointer;
+}
+
+/* Floating Mobile Toggle */
+.floating-mobile-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 1.5rem;
+  width: 55px;
+  height: 55px;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: transform 0.2s;
+}
+
+.floating-mobile-toggle:active {
+  transform: scale(0.9);
+}
+
+
+
+
+footer.sticky-footer {
+  padding: 1.4rem 0 !important;
+  flex-shrink: 0;
+}
+
+
+/* Utility to ensure full viewport height */
+.min-vh-100 {
+  min-height: 100vh;
+}
+
+/* Background images for Login/Register pages */
+.bg-login-image, .bg-register-image {
+  background: url("assets/img/auth-image.png");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: #fff;
+}
+
+/* Global Table Overlay Loader */
+.table-overlay-container {
+  position: relative;
+}
+
+.table-loader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  border-radius: 0.35rem;
+}
+
+/* Custom Theme Colors */
+.border-left-teal {
+  border-left: 0.25rem solid #17a2b8 !important;
+}
+.text-teal {
+  color: #17a2b8 !important;
+}
+
+.border-left-orange {
+  border-left: 0.25rem solid #fd7e14 !important;
+}
+.text-orange {
+  color: #fd7e14 !important;
+}

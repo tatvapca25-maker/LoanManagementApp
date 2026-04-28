@@ -1,0 +1,4 @@
+   1:7>D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\Controllers\AuthController.cs(25,5): error CS1525: Invalid expression term 'if' [D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\LoanManagement.Api.csproj]
+   1:7>D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\Controllers\AuthController.cs(25,5): error CS1002: ; expected [D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\LoanManagement.Api.csproj]
+   1:7>D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\Controllers\AuthController.cs(26,6): error CS1525: Invalid expression term 'return' [D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\LoanManagement.Api.csproj]
+   1:7>D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\Controllers\AuthController.cs(26,6): error CS1002: ; expected [D:\Project\loanmanagement\backend\loanmanagement\loanmanagement.api\LoanManagement.Api.csproj]

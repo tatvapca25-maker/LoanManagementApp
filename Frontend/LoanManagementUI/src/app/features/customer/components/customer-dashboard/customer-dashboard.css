@@ -1,0 +1,19 @@
+.border-left-primary {
+  border-left: 4px solid #4e73df !important;
+}
+
+.card {
+  border-radius: 8px;
+}
+
+.bg-primary {
+  background: linear-gradient(135deg, #4e73df 0%, #224abe 100%) !important;
+}
+
+.text-gray-400 {
+  color: #d1d3e2;
+}
+
+.text-gray-800 {
+  color: #5a5c69;
+}

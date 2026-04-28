@@ -1,0 +1,118 @@
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Review Customer File</h1>
+    <div class="btn-group shadow-sm">
+        <a routerLink="/customers" class="btn btn-sm btn-secondary font-weight-bold">
+            <i class="fas fa-arrow-left fa-sm text-white-50 mr-1"></i> Return to Catalog
+        </a>
+        <a [routerLink]="['/customers/edit', customer.customerId]"
+            class="btn btn-sm btn-primary text-white font-weight-bold" *ngIf="customer">
+            <i class="fas fa-edit fa-sm text-white-50 mr-1"></i> Modify Profile
+        </a>
+    </div>
+</div>
+
+<!-- Loader -->
+<div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Loading Profile...</span>
+    </div>
+</div>
+
+<div class="row" *ngIf="!loading && customer">
+    <!-- Profile Card -->
+    <div class="col-xl-4 col-lg-5 mb-4">
+        <div class="card shadow h-100 py-2 border-left-primary">
+            <div class="card-body">
+                <div class="text-center mb-4 pt-3">
+
+                    <h5 class="font-weight-bold text-gray-800 mb-1">{{ customer.fullName }}
+                    </h5>
+                    <span class="badge badge-pill shadow-sm mb-2"
+                        [ngClass]="customer.isActive ? 'badge-success' : 'badge-danger'">
+                        {{ customer.isActive ? 'Active Account' : 'Inactive Account' }}
+                    </span>
+                    <p class="text-xs text-muted font-italic mb-0">UID: {{ customer.customerId }}</p>
+                </div>
+
+                <hr>
+
+                <div class="px-2">
+                    <div class="mb-3">
+                        <small class="text-muted d-block text-uppercase font-weight-bold mb-1"
+                            style="font-size: 0.65rem;">Mobile Phone</small>
+                        <div class="h6 font-weight-bold text-gray-800 mb-0"><i
+                                class="fas fa-phone-alt fa-xs mr-2 text-primary"></i>{{ customer.mobile }}</div>
+                    </div>
+                    <div>
+                        <small class="text-muted d-block text-uppercase font-weight-bold mb-1"
+                            style="font-size: 0.65rem;">Residential Address</small>
+                        <div class="small font-weight-bold text-gray-800 mb-0"><i
+                                class="fas fa-map-marked-alt fa-xs mr-2 text-primary"></i>{{ customer.address || 'No
+                            address provided' }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block text-uppercase font-weight-bold mb-1"
+                            style="font-size: 0.65rem;">City Location</small>
+                        <div class="h6 font-weight-bold text-gray-800 mb-0"><i
+                                class="fas fa-city fa-xs mr-2 text-primary"></i>{{ customer.city || 'Not Specified' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loan History Card -->
+    <div class="col-xl-8 col-lg-7 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3 bg-white d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Customer Loan History</h6>
+                <div *ngIf="loansLoading" class="spinner-border spinner-border-sm text-primary" role="status"></div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" style="font-size: 0.85rem;">
+                        <thead class="bg-light">
+                            <tr class="text-uppercase text-xs font-weight-bold text-muted">
+                                <th class="pl-4">Account No.</th>
+                                <th>Principal</th>
+                                <th>Interest</th>
+                                <th>Status</th>
+                                <th class="text-right pr-4">Start Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let loan of loans">
+                                <td class="font-weight-bold text-primary pl-4">{{ loan.accountNumber }}</td>
+                                <td>{{ loan.principalAmount | currency:'INR' }}</td>
+                                <td>{{ loan.interestRate }}%</td>
+                                <td>
+                                    <span class="badge" [ngClass]="getStatusBadgeClass(loan.status)">{{ loan.status
+                                        }}</span>
+                                </td>
+                                <td class="text-right pr-4">{{ loan.startDate | date:'mediumDate' }}</td>
+                            </tr>
+                            <tr *ngIf="loans.length === 0 && !loansLoading">
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="fas fa-file-invoice-dollar fa-2x mb-2 d-block opacity-2"></i>
+                                    No loan history found for this customer.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error State -->
+<div class="alert alert-warning shadow d-flex align-items-center p-3" *ngIf="!loading && !customer">
+    <i class="fas fa-exclamation-triangle mr-3 fa-2x"></i>
+    <div>
+        <h6 class="font-weight-bold mb-1">Customer Record Missing</h6>
+        <p class="mb-0 small">The customer details could not be retrieved. They may have been removed or the ID is
+            invalid.</p>
+    </div>
+</div>

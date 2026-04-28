@@ -1,0 +1,66 @@
+{
+  "Auth": {
+    "UserNotFound": "उपयोगकर्ता नहीं पाया गया।",
+    "InvalidCredentials": "अमान्य लॉगिन विवरण।",
+    "InvalidEmail": "अमान्य ईमेल पता।",
+    "InvalidPassword": "अमान्य पासवर्ड।",
+    "PasswordDoesNotMatch": "वर्तमान पासवर्ड मेल नहीं खाता।",
+    "PasswordChanged": "पासवर्ड सफलतापूर्वक बदल दिया गया है।",
+    "PasswordChangeFailed": "पासवर्ड बदलने में विफलता हुई।",
+    "DeactiveUser": "उपयोगकर्ता वर्तमान में निष्क्रिय है। कृपया खाते को सक्रिय करने के लिए व्यवस्थापक से संपर्क करें।",
+    "MobileRequired": "मोबाइल नंबर अनिवार्य है।",
+    "MobileAndOtpRequired": "मोबाइल नंबर और ओटीपी अनिवार्य हैं।",
+    "CustomerNotRegistered": "ग्राहक पंजीकृत नहीं है।",
+    "OtpCooldown": "कृपया पुनः ओटीपी अनुरोध करने से पहले कुछ समय प्रतीक्षा करें।",
+    "OtpLimitExceeded": "ओटीपी अनुरोध की अधिकतम सीमा पार हो गई है। कृपया बाद में पुनः प्रयास करें।",
+    "OtpSent": "ओटीपी सफलतापूर्वक भेजा गया है।",
+    "OtpVerificationFailed": "ओटीपी सत्यापन विफल रहा।"
+  },
+  "User": {
+    "InvalidInput": "ईमेल आईडी, प्रथम नाम और पासवर्ड अनिवार्य हैं।",
+    "UserAdded": "उपयोगकर्ता सफलतापूर्वक जोड़ा गया है।",
+    "UserUpdated": "उपयोगकर्ता सफलतापूर्वक अद्यतन किया गया है।",
+    "EmailAlreadyExists": "यह ईमेल आईडी पहले से मौजूद है।",
+    "FirstNameRequired": "प्रथम नाम अनिवार्य है।",
+    "EmailIdRequired": "ईमेल आईडी अनिवार्य है।",
+    "PasswordRequired": "पासवर्ड अनिवार्य है।"
+  },
+  "Common": {
+    "SuccessMsg": "कार्य सफलतापूर्वक पूर्ण हुआ।",
+    "UnexpectedError": "एक अप्रत्याशित त्रुटि उत्पन्न हुई।"
+  },
+  "Customer": {
+    "Created": "ग्राहक सफलतापूर्वक बनाया गया है।",
+    "Updated": "ग्राहक सफलतापूर्वक अद्यतन किया गया है।",
+    "Deleted": "ग्राहक सफलतापूर्वक हटाया गया है।",
+    "NotFound": "ग्राहक नहीं पाया गया।",
+    "ValidationFailed": "सत्यापन विफल रहा।",
+    "DuplicateMobile": "यह मोबाइल नंबर पहले से पंजीकृत है।",
+    "InvalidMobileFormat": "मोबाइल नंबर का प्रारूप अमान्य है।",
+    "FirstNameRequired": "प्रथम नाम अनिवार्य है।",
+    "FullNameRequired": "पूरा नाम अनिवार्य है।",
+    "FullNameTooLong": "पूरा नाम 250 वर्णों से अधिक नहीं हो सकता।",
+    "InvalidFullNameFormat": "पूरे नाम में अमान्य वर्ण हैं। केवल . - ( ) & की अनुमति है।",
+    "MobileRequired": "मोबाइल नंबर अनिवार्य है।",
+    "CityRequired": "शहर का नाम अनिवार्य है।",
+    "InvalidGuid": "अमान्य पहचानकर्ता प्रदान किया गया है।",
+    "InvalidPageNumber": "पेज नंबर 0 से बड़ा होना चाहिए।",
+    "InvalidPageSize": "पेज का आकार 1 से 100 के बीच होना चाहिए।",
+    "HasActiveLoans": "सक्रिय ऋण वाले ग्राहक को निष्क्रिय नहीं किया जा सकता।"
+  },
+  "Loan": {
+    "InvalidLoanId": "अमान्य ऋण आईडी।",
+    "LoanNotFound": "ऋण नहीं पाया गया।",
+    "InvalidPayload": "अमान्य अनुरोध डेटा।",
+    "FailedToAddOrUpdateLoan": "ऋण जोड़ने या अद्यतन करने में विफलता हुई।"
+  },
+  "Payment": {
+    "InvalidLoanId": "अमान्य ऋण आईडी।",
+    "LoanNotFound": "ऋण नहीं पाया गया।",
+    "InvalidPayload": "अमान्य अनुरोध डेटा।",
+    "FailedToAddOrUpdateLoan": "ऋण जोड़ने या अद्यतन करने में विफलता हुई।",
+    "PaymentAddedSuccess": "भुगतान सफलतापूर्वक जोड़ा गया है।",
+    "PaymentUpdatedSuccess": "भुगतान सफलतापूर्वक अद्यतन किया गया है।",
+    "PaymentFailed": "भुगतान प्रक्रिया विफल रही।"
+  }
+}

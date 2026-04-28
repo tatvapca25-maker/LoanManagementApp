@@ -1,0 +1,172 @@
+<div class="container-fluid">
+    <!-- Header: More Compact -->
+    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+        <div>
+            <h5 class="font-weight-bold text-gray-800 mb-0">{{ 'LOAN.LOAN_SUMMARY' | transloco }}</h5>
+        </div>
+        <div class="d-flex align-items-center">
+            <button (click)="goBack()" class="btn btn-sm btn-info shadow-sm mr-2 font-weight-bold">
+                <i class="fas fa-arrow-left fa-sm text-white-50 mr-1"></i> {{ 'PREVIOUS' | transloco }}
+            </button>
+            <button (click)="editLoan()" class="btn btn-sm btn-primary shadow-sm font-weight-bold">
+                <i class="fas fa-edit fa-sm text-white-50 mr-1"></i> {{ 'UPDATE' | transloco }}
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading/Error -->
+    <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        <span class="ml-2 small text-primary font-weight-bold">{{ 'LOAN.LOADING_RECORDS' | transloco }}</span>
+    </div>
+
+    <div *ngIf="errorMessage && !loading" class="alert alert-danger py-2 px-3 small shadow-sm">
+        <i class="fas fa-exclamation-circle mr-1"></i> {{ errorMessage }}
+    </div>
+
+    <div class="row" *ngIf="loan && !loading">
+        <!-- Main Info Columns -->
+        <div class="col-md-6 d-flex flex-column">
+            <!-- Details Grid -->
+            <div class="card shadow-sm mb-3 border-left-primary">
+                <div class="card-header py-2 bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary small">{{ 'LOAN.ACCOUNT_NUMBER' | transloco }}: {{ loan.accountNumber }}
+                    </h6>
+                    <span class="badge badge-pill px-3 shadow-xs" [ngClass]="getStatusClass(loan.status)">
+                        {{ getStatusKey(loan.status) | transloco }}
+                    </span>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row">
+                        <div class="col-12 mb-2">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.CUSTOMER_NAME' | transloco }}</label>
+                            <div class="h6 font-weight-bold text-gray-800 mb-0 small">{{ loan.customerName || ('LOAN.MISSING_CUSTOMER_INFO' | transloco) }}</div>
+
+                        </div>
+                    </div>
+                    <hr class="my-2">
+                    <div class="row">
+                        <div class="col-6 mb-2">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.LOAN_TYPE' | transloco }}</label>
+                            <div class="h6 font-weight-bold text-gray-800 mb-0 small">{{ loan.loanTypeName || ('LOAN.GENERAL' | transloco)
+                                }}</div>
+                        </div>
+
+                        <div class="col-6 mb-2 text-right">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.INTEREST_RATE' | transloco }}</label>
+                            <div class="font-weight-bold text-gray-800 mb-0 small">{{ loan.interestRate }}%</div>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-6 mb-2">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.PRINCIPAL_DEBT' | transloco }}</label>
+                            <div class="font-weight-bold text-primary mb-0 small"><i class="fas fa-rupee-sign"></i> {{
+                                loan.principalAmount | number:'1.2-2' }}</div>
+                        </div>
+                        <div class="col-6 mb-2 text-right">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.OUTSTANDING_PRINCIPAL' | transloco }}</label>
+                            <div class="font-weight-bold text-success mb-0 small"><i class="fas fa-rupee-sign"></i> {{
+                                loan.outstandingPrincipal | number:'1.2-2' }}</div>
+                        </div>
+                    </div>
+                    <div class="row mt-2 border-top pt-2">
+                        <div class="col-6 mb-2">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.AGREEMENT_DATE' | transloco }}</label>
+                            <div class="font-weight-bold text-gray-800 mb-0 small">{{ loan.createdDate | date:'dd, MMM yy' }}</div>
+                        </div>
+                        <div class="col-6 mb-2 text-right">
+                            <label class="text-xs text-muted font-weight-bold text-uppercase mb-0">{{ 'LOAN.LAST_INSTALLATION_DATE' | transloco }}</label>
+                            <div class="font-weight-bold text-gray-800 mb-0 small">{{ loan.startDate | date:'dd, MMM yy' }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collateral Details -->
+            <div class="card shadow-sm mb-3 flex-fill border-left-teal">
+                <div class="card-header py-2 bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-teal small">{{ 'LOAN.COLLATERAL_DETAILS' | transloco }}</h6>
+                    <span class="text-xs text-muted">{{ 'LOAN.FILES_COUNT' | transloco : { count: (loan.media?.length || 0) } }}</span>
+                </div>
+                <div class="card-body p-3">
+                    <!-- Description -->
+                    <div class="bg-white p-2 border rounded bg-light mb-3" style="min-height: 40px;">
+                        <span class="h6 text-gray-800 mb-0 small">{{ loan.description || ('LOAN.NO_COLLATERAL_DESC' | transloco) }}</span>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Documents Grid -->
+                    <div class="overflow-auto pb-2" style="white-space: nowrap;">
+                        <div class="d-inline-block mr-3 text-center" *ngFor="let file of loan.media"
+                            style="width: 70px;">
+                            <a [href]="fileUrlBase + '/' + file.filePath" target="_blank"
+                                class="d-flex align-items-center justify-content-center border rounded shadow-xs overflow-hidden mx-auto mb-1 bg-white"
+                                style="width: 60px; height: 60px;">
+                                <img *ngIf="isImage(file.filePath)" [src]="fileUrlBase + '/' + file.filePath"
+                                    style="width:100%; height:100%; object-fit:cover;">
+                                <i *ngIf="!isImage(file.filePath) && file.filePath.toLowerCase().endsWith('.pdf')"
+                                    class="fas fa-file-pdf fa-2x text-danger opacity-5"></i>
+                                <i *ngIf="!isImage(file.filePath) && !file.filePath.toLowerCase().endsWith('.pdf')"
+                                    class="fas fa-file-alt fa-2x text-gray-400 opacity-5"></i>
+                            </a>
+                            <div class="text-xs text-truncate text-gray-700 mx-auto" style="width: 60px;"
+                                [title]="file.displayName">{{ file.displayName }}</div>
+                        </div>
+                        <div *ngIf="!loan.media || loan.media.length === 0"
+                            class="text-center py-2 text-muted border-dashed rounded text-xs">
+                            {{ 'LOAN.NO_DOCUMENTS' | transloco }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Payment History Grid -->
+        <div class="col-md-6 d-flex flex-column">
+            <div class="card shadow-sm mb-3 flex-fill border-left-orange">
+                <div class="card-header py-2 bg-light d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-orange small">{{ 'LOAN.PAYMENT_LEDGER' | transloco }}</h6>
+                    <span class="badge badge-warning shadow-xs px-2 py-1 text-xs" *ngIf="loan.payments">{{
+                        'LOAN.RECORDS_COUNT' | transloco : { count: loan.payments.length } }}</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0" style="font-size: 0.75rem;">
+                            <thead class="bg-light text-muted text-uppercase">
+                                <tr>
+                                    <th class="pl-3 py-2">{{ 'DATE' | transloco }}</th>
+                                    <th class="py-2 text-right">{{ 'INTEREST' | transloco }}</th>
+                                    <th class="py-2 text-right">{{ 'PRINCIPAL' | transloco }}</th>
+                                    <th class="py-2 text-right">{{ 'TOTAL' | transloco }}</th>
+                                    <th class="py-2 text-center pr-3">{{ 'MODE' | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let pay of loan.payments">
+                                    <td class="pl-3 font-weight-bold text-dark">{{ pay.paymentDate | date:'dd, MMM yy'
+                                        }}</td>
+                                    <td class="text-info font-weight-bold text-right">₹{{ pay.interestPaid |
+                                        number:'1.2-2' }}</td>
+                                    <td class="text-primary font-weight-bold text-right">₹{{ pay.principalPaid |
+                                        number:'1.2-2' }}</td>
+                                    <td class="text-success font-weight-bold text-right">₹{{ pay.paymentAmount |
+                                        number:'1.2-2' }}</td>
+                                    <td class="text-center pr-3">
+                                        <span class="badge badge-light border px-2 shadow-xs">{{ (pay.paymentMode === 'Bank Transfer' ? 'BANK_TRANSFER' : (pay.paymentMode.toUpperCase() || 'N/A')) | transloco }}</span>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="!loan.payments || loan.payments.length === 0">
+                                    <td colspan="5" class="text-center py-5 text-muted font-italic">
+                                        <i class="fas fa-receipt fa-2x mb-2 d-block opacity-5"></i>
+                                        {{ 'LOAN.ZERO_TRANSACTIONS' | transloco }}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+<!-- Page Heading -->
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">{{ 'USER_FORM.VIEW_TITLE' | transloco }}</h1>
+    <div class="btn-group shadow-sm">
+        <a routerLink="/users" class="btn btn-sm btn-secondary">
+            <i class="fas fa-arrow-left fa-sm text-white-50 mr-1"></i> {{ 'USER_FORM.BACK_TO_LIST' | transloco }}
+        </a>
+        <a [routerLink]="['/users/edit', user.userId]" class="btn btn-sm btn-warning text-white" *ngIf="user">
+            <i class="fas fa-pencil-alt fa-sm text-white-50 mr-1"></i> {{ 'USER_FORM.EDIT_USER' | transloco }}
+        </a>
+    </div>
+</div>
+
+<!-- Loader -->
+<div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">{{ 'PLEASE_WAIT' | transloco }}</span>
+    </div>
+</div>
+
+<!-- Details Card -->
+<div class="card shadow mb-4" *ngIf="!loading && user">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">{{ 'USER_FORM.USER_INFO' | transloco }}</h6>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="font-weight-bold text-muted small mb-1 d-block text-uppercase">{{ 'USER_FORM.EMAIL_ADDRESS' | transloco }}</label>
+                <div class="h6 mb-0 text-gray-800">{{ user.emailId }}</div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label class="font-weight-bold text-muted small mb-1 d-block text-uppercase">{{ 'USER_FORM.USER_ROLE' | transloco }}</label>
+                <div class="h6 mb-0 text-gray-800">
+                    <span class="badge badge-pill badge-info px-3 py-1">{{ getRoleLabel(user.role) | transloco }}</span>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label class="font-weight-bold text-muted small mb-1 d-block text-uppercase">{{ 'USER_FORM.FIRST_NAME' | transloco }}</label>
+                <div class="h6 mb-0 text-gray-800">{{ user.firstName }}</div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label class="font-weight-bold text-muted small mb-1 d-block text-uppercase">{{ 'USER_FORM.LAST_NAME' | transloco }}</label>
+                <div class="h6 mb-0 text-gray-800">{{ user.lastName || '-' }}</div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label class="font-weight-bold text-muted small mb-1 d-block text-uppercase">{{ 'STATUS' | transloco }}</label>
+                <div class="h6 mb-0 text-gray-800">
+                    <span [ngClass]="user.isActive ? 'text-success' : 'text-danger'">
+                        <i class="fas" [ngClass]="user.isActive ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        {{ (user.isActive ? 'ACTIVE' : 'INACTIVE') | transloco }}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error State -->
+<div class="alert alert-warning shadow" *ngIf="!loading && !user">
+    <i class="fas fa-exclamation-triangle mr-2"></i> {{ 'MESSAGES.USER_LOAD_ERROR' | transloco }}
+</div>

@@ -1,0 +1,66 @@
+{
+  "Auth": {
+    "UserNotFound": "User not found",
+    "InvalidCredentials": "Invalid credentials",
+    "InvalidEmail": "Invalid email",
+    "InvalidPassword": "Invalid password",
+    "PasswordDoesNotMatch": "Current password does not match.",
+    "PasswordChanged": "Password changed successfully.",
+    "PasswordChangeFailed": "Failed to change password.",
+    "DeactiveUser": "User is currently inactive. Please contact the administrator to activate the account.",
+    "MobileRequired": "Mobile number is required.",
+    "MobileAndOtpRequired": "Mobile number and OTP are required.",
+    "CustomerNotRegistered": "Customer is not registered.",
+    "OtpCooldown": "Please wait before requesting OTP again",
+    "OtpLimitExceeded": "Maximum OTP requests exceeded. Please try again later.",
+    "OtpSent": "OTP sent successfully.",
+    "OtpVerificationFailed": "OTP verification failed."
+  },
+  "User": {
+    "InvalidInput": "EmailId, FirstName and Password are required.",
+    "UserAdded": "User added successfully.",
+    "UserUpdated": "User updated successfully.",
+    "EmailAlreadyExists": "EmailId already exists.",
+    "FirstNameRequired": "First name is required.",
+    "EmailIdRequired": "Email ID is required.",
+    "PasswordRequired": "Password is required."
+  },
+  "Common": {
+    "SuccessMsg": "Success",
+    "UnexpectedError": "An unexpected error occurred.",
+    "ValidationFailed": "Validation failed."
+  },
+  "Customer": {
+    "Created": "Customer created successfully.",
+    "Updated": "Customer updated successfully.",
+    "Deleted": "Customer deleted successfully.",
+    "NotFound": "Customer not found.",
+    "DuplicateMobile": "Mobile number already exists.",
+    "InvalidMobileFormat": "Mobile number format is invalid.",
+    "FirstNameRequired": "FirstName is required.",
+    "FullNameRequired": "FullName is required.",
+    "FullNameTooLong": "FullName cannot exceed 250 characters.",
+    "InvalidFullNameFormat": "FullName contains invalid characters. Only . - ( ) & are allowed.",
+    "MobileRequired": "Mobile is required.",
+    "CityRequired": "City is required.",
+    "InvalidGuid": "Invalid identifier supplied.",
+    "InvalidPageNumber": "PageNumber must be greater than 0.",
+    "InvalidPageSize": "PageSize must be between 1 and 100.",
+    "HasActiveLoans": "Cannot deactivate customer with active loans."
+  },
+  "Loan": {
+    "InvalidLoanId": "Invalid loan id",
+    "LoanNotFound": "Loan not found",
+    "InvalidPayload": "Invalid payload",
+    "FailedToAddOrUpdateLoan": "Failed to add or update loan"
+  },
+  "Payment": {
+    "InvalidLoanId": "Invalid loan id",
+    "LoanNotFound": "Loan not found",
+    "InvalidPayload": "Invalid payload",
+    "FailedToAddOrUpdateLoan": "Failed to add or update loan",
+    "PaymentAddedSuccess": "Payment added successfully.",
+    "PaymentUpdatedSuccess": "Payment updated successfully.",
+    "PaymentFailed": "Payment operation failed."
+  }
+}

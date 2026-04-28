@@ -1,0 +1,37 @@
+.user-form-container {
+    font-size: 0.85rem;
+}
+
+.user-form-container label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #4e73df;
+    margin-bottom: 0.2rem;
+}
+
+.user-form-container .form-control {
+    font-size: 0.85rem;
+    height: calc(1.5em + 0.5rem + 2px);
+    padding: 0.25rem 0.5rem;
+}
+
+.user-form-container .form-group {
+    margin-bottom: 1rem;
+}
+
+.invalid-feedback {
+    font-size: 0.75rem;
+}
+
+.card-header .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.card-header .btn i {
+    font-size: 0.7rem;
+}
+
+.letter-spacing-1 {
+    letter-spacing: 1px;
+}
